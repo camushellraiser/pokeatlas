@@ -20,3 +20,12 @@ Cada perfil guarda cantidades por expansión y número. Los acabados y las tradu
 Catálogo integrado a diciembre de 2026 de TCGdex (https://tcgdex.dev) y PokéAPI (https://pokeapi.co). Interfaz en español. Filtros por idioma según las fichas disponibles. Algunas cartas carecen de imagen. Las pistas de evolución pueden variar entre juegos y no enumeran todas las condiciones. La cámara intenta leer números como 173/165 con Tesseract.js y requiere confirmación manual. Si hay referencia de TCGplayer, puedes indicar pesos por dólar en Ajustes. No representa un precio de venta garantizado en México.
 
 Proyecto familiar no oficial. Pokémon y sus ilustraciones pertenecen a sus respectivos titulares.
+
+
+## Juegos y voces en la versión 1.4
+
+En Juegos elige Fácil, Medio o Difícil para jugar con 3, 6 u 8 parejas. Puedes agregar dibujos transparentes en PNG o WebP nombrados por número de Pokédex o nombre de especie. Se usan también para los retos de siluetas y tipos.
+
+Desde Ajustes → Voces de la Pokédex importa tus grabaciones en español o inglés en WAV numerados o en un ZIP con esos archivos. La ficha indica si reproduce una grabación local o una voz sintética. Sonido reproduce el grito de la especie por separado.
+
+Los dibujos y audios importados se guardan en IndexedDB en el navegador de este dispositivo, fuera de las copias JSON del álbum. Conserva tus archivos originales.
