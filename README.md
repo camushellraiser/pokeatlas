@@ -22,10 +22,14 @@ Catálogo integrado a diciembre de 2026 de TCGdex (https://tcgdex.dev) y PokéAP
 Proyecto familiar no oficial. Pokémon y sus ilustraciones pertenecen a sus respectivos titulares.
 
 
-## Juegos y voces en la versión 1.5
+## Juegos y voces en la versión 1.6
 
 Cada juego tiene 24 niveles en cuatro dificultades. El memorama incluye 3, 4, 6 u 8 parejas. Los otros juegos proponen 3, 5, 7 u 8 retos por nivel. El progreso se guarda por perfil en este dispositivo. Puedes agregar dibujos transparentes en PNG o WebP nombrados por número de Pokédex o nombre de especie. Los dibujos quedan en IndexedDB y no forman parte de la copia del álbum.
 
-Sonido reproduce el grito de la especie. La versión 1.5.1 incluye 307 fragmentos cortos del doblaje inglés de la serie en las fichas de la Pokédex. Proceden de la [colección comunitaria de dantiston](https://github.com/dantiston/pokemon-pronunciations/tree/main/src/assets/clips) y se recortaron usando las marcas temporales de los nombres de archivo. Pueden contener ruido, música, palabras adicionales o errores de identificación. Solo se revisó una muestra de forma manual. El material pertenece a sus respectivos titulares.
+## Fichas y pronunciación
 
-El botón Inglés · Serie aparece en fichas con audio disponible. Los paquetes de Pokédex 3D Pro siguen pendientes. Las grabaciones locales de versiones anteriores tienen prioridad frente a los fragmentos de la serie.
+Toca la ilustración para verla a pantalla completa. Cierra el visor con la X o Escape para regresar a la ficha. Se mantiene la forma y la variante shiny seleccionada.
+
+Sonido reproduce el grito de la especie. Español e Inglés reproducen grabaciones de Pokédex 3D Pro para las especies 001 a 649. Los dos paquetes aportados contienen 727 grabaciones por idioma, incluidas las formas que se eligen desde el selector de voz. Los archivos se agrupan en 13 bancos de MP3 bajo voices/ y se cargan al abrir las fichas correspondientes. Los bancos se distribuyen junto con su índice en index.html. Las grabaciones pertenecen a sus respectivos titulares.
+
+Fuentes de los paquetes aportados · [Español](https://sounds.spriters-resource.com/3ds/pokedex3dpro/asset/401902/) · [Inglés](https://sounds.spriters-resource.com/3ds/pokedex3dpro/asset/401872/)
