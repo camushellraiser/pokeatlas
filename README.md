@@ -22,10 +22,8 @@ Catálogo integrado a diciembre de 2026 de TCGdex (https://tcgdex.dev) y PokéAP
 Proyecto familiar no oficial. Pokémon y sus ilustraciones pertenecen a sus respectivos titulares.
 
 
-## Juegos y voces en la versión 1.4
+## Juegos y voces en la versión 1.5
 
-En Juegos elige Fácil, Medio o Difícil para jugar con 3, 6 u 8 parejas. Puedes agregar dibujos transparentes en PNG o WebP nombrados por número de Pokédex o nombre de especie. Se usan también para los retos de siluetas y tipos.
+Cada juego tiene 24 niveles en cuatro dificultades. El memorama incluye 3, 4, 6 u 8 parejas. Los otros juegos proponen 3, 5, 7 u 8 retos por nivel. El progreso se guarda por perfil en este dispositivo. Puedes agregar dibujos transparentes en PNG o WebP nombrados por número de Pokédex o nombre de especie. Los dibujos quedan en IndexedDB y no forman parte de la copia del álbum.
 
-Desde Ajustes → Voces de la Pokédex importa tus grabaciones en español o inglés en WAV numerados o en un ZIP con esos archivos. La ficha indica si reproduce una grabación local o una voz sintética. Sonido reproduce el grito de la especie por separado.
-
-Los dibujos y audios importados se guardan en IndexedDB en el navegador de este dispositivo, fuera de las copias JSON del álbum. Conserva tus archivos originales.
+Sonido reproduce el grito de la especie. Los botones de pronunciación solo aparecen si existe una grabación local de la versión anterior o si está en el índice de grabaciones de Pages. La versión 1.5 no incluye todavía los paquetes de voces. Para publicar grabaciones, los archivos deben estar en voices/es o voices/en con el número de especie sin ceros iniciales y extensión .wav. Añade los números correspondientes a voiceIndex en index.html y actualiza sw.js.
