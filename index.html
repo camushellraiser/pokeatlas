@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#092b31"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><title>PokéAtlas • AL</title>
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#092b31"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><title>PokéAtlas • AL</title><script>if(localStorage.pokeLang==='en')location.replace('./english.html')</script>
 <style>
 *{box-sizing:border-box}body{--bg:#f5f6f1;--ink:#112e32;--panel:white;--mut:#567076;--line:#dbe4df;margin:auto;max-width:1190px;padding:0 4% 110px;background:var(--bg);color:var(--ink);font:16px system-ui}body.dark{--bg:#0b1e23;--ink:#edfff7;--panel:#163438;--mut:#aacac7;--line:#335155}header,.row,nav,.actions{display:flex;align-items:center;gap:9px}header{padding:22px 0;justify-content:space-between}button,select,input,.btn{font:inherit;font-size:14px;padding:12px;border:1px solid var(--line);background:var(--panel);color:inherit;border-radius:14px;min-width:0;max-width:100%}button,.btn,select{cursor:pointer;font-weight:650}button:active{transform:scale(.96)}button:hover,.btn:hover{border-color:#52ac8a}h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,5vw,58px);letter-spacing:-.055em;line-height:1.06}h2{letter-spacing:-.04em;margin:25px 0 14px}small,footer{color:var(--mut);font-size:13px}footer{text-align:center;padding:32px 0}a{color:inherit}strong{font-size:24px;letter-spacing:-1px}.logo{width:40px;height:40px}.hero{background:radial-gradient(ellipse at 85% 15%,#217671,transparent 60%),#092b31;position:relative;overflow:hidden;color:white;border-radius:28px;padding:34px 4%;isolation:isolate}.hero:before{content:'';position:absolute;border:1px solid #ffffff22;border-radius:50%;width:46%;aspect-ratio:1;right:-2%;top:-45%;box-shadow:0 0 0 35px #ffffff08,0 0 0 70px #ffffff07;z-index:-2}.hero p{margin:12px 0 23px;color:#c5e8e1}.hero b{display:block;margin-bottom:14px;color:#bcff69;font-size:11px;letter-spacing:2px}.primary,.active{color:#0a3033;background:#bcff69;border-color:transparent}.hero img{position:absolute;width:min(22%,172px);right:14%;top:12%;border-radius:6%;transform:rotate(7deg);box-shadow:0 10px 25px #001a2088;z-index:-1}.hero img:first-child{right:23%;transform:rotate(-14deg);top:20%}.hero img:nth-child(2){right:5%;transform:rotate(20deg);top:23%}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px 0}.metrics button{text-align:left;border:0;border-radius:16px;padding:16px}.metrics strong{display:block}.actions{flex-wrap:wrap;margin:12px 0}.actions input{flex:1 1 210px}.actions select{max-width:49%;flex:1}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:18px 12px;margin:18px 0}.tile{text-align:left;padding:0;border:0;background:none;position:relative}.tile img,.cover{width:100%;aspect-ratio:600/825;object-fit:contain;display:block;border-radius:6%;background:var(--line);margin-bottom:8px}.tile:hover img{box-shadow:0 6px 18px #06242730}.tile span,.tile small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tile i{position:absolute;top:6px;right:5px;background:#bcff69;color:#092b31;padding:5px 8px;border-radius:10px;font-style:normal}.mon{background:var(--panel);padding:12px;text-align:center}.mon img{aspect-ratio:1;background:none}.box,dialog{background:var(--panel);padding:18px;border-radius:22px;border:none;color:inherit}.box{margin:12px 0}dialog{width:min(95%,480px);max-height:92dvh}dialog::backdrop{background:#00161bb8;backdrop-filter:blur(5px)}dialog h2{margin:4px 0}.cover{width:64%;margin:10px auto}dialog p,.box p{line-height:1.5;margin:10px 0}nav{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:#092b31;box-shadow:0 6px 32px #092b313d;border-radius:23px;padding:7px;width:min(96%,580px);z-index:3}nav button{background:none;color:white;border:0;flex:1;padding:9px 2px;font-size:12px}nav svg{display:block;margin:0 auto 4px;width:21px}progress{accent-color:#29a47d;width:100%}#notice{position:fixed;bottom:104px;left:50%;transform:translateX(-50%);background:#ffc857;padding:12px;border-radius:15px;color:#102d33;z-index:6}label input{display:block;width:100%;margin:6px 0 10px}
 @media(max-width:650px){.hero{padding:23px 16px}.hero img{width:24%;top:26%;right:11%}.hero img:first-child{right:19%;top:30%}.hero img:nth-child(2){right:2%;top:32%}.hero p,.hero h1{max-width:55%}.hero p{font-size:13px}.metrics{gap:5px}.metrics button{padding:10px 6px}.metrics small{font-size:11px}.grid{grid-template-columns:repeat(auto-fill,minmax(124px,1fr))}header{gap:4px}header strong{font-size:20px}header select{width:105px;padding:10px 4px}.logo{width:30px;height:30px}header button{padding:10px}.row{gap:5px}}
@@ -138,6 +138,23 @@ nav{width:min(97%,720px);box-shadow:0 10px 36px #0a294633}nav button{font-size:c
 @media(max-width:850px){.rooms3{grid-template-columns:repeat(2,minmax(0,1fr))}.rooms3 button:first-child{grid-column:span 1}}
 @media(max-width:550px){.rooms3{gap:9px}.rooms3 button:not(:first-child){display:flex;flex-direction:column;align-items:flex-start;padding:12px;min-height:174px;border-radius:19px}.rooms3 button:not(:first-child) img{position:static;width:100%;height:84px;margin-bottom:6px}.rooms3 button:first-child,.rooms3 button:last-child{grid-column:span 2}.rooms3 button:last-child:not(:first-child){padding-right:38%;justify-content:center;min-height:108px}.rooms3 button:last-child:not(:first-child) img{position:absolute;width:36%;top:10%}.rooms3 small{font-size:12px}.grid3{gap:6px}.grid3 select{font-size:13px!important}#inside3{padding:14px}.bar3 small{letter-spacing:.04em}.plot3{padding:12px;font-size:13px}.duo3 button{font-size:13px}}
 
+
+.bio .quick.tools31,#keep20{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:14px 0}
+.bio .quick.tools31 button,#keep20 button{min-width:0;min-height:46px;border-radius:15px;margin:0;padding:6px 1px;font-size:clamp(11px,3.3vw,14px);font-weight:700}
+#keep20 button{display:grid;justify-items:center;align-content:center;gap:5px;min-height:68px;background:color-mix(in srgb,var(--ink) 4%,var(--panel))}
+#keep20 svg{width:22px;height:22px}
+#keep20 button[aria-pressed=true],.languages31 [aria-pressed=true]{background:var(--accent);color:#092b31;border-color:transparent}
+#keep20 [aria-pressed=true] svg{fill:currentColor}
+.bio .voiceBox{padding:12px;background:color-mix(in srgb,var(--ink) 5%,var(--panel));border-radius:18px;margin:0 0 15px}
+.voiceBox .row{justify-content:center;gap:6px;font-weight:700;font-size:13px}
+.voiceBox select{max-width:100%}
+.bio .voiceBox .quick,.links3,.languages31{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.bio .voiceBox .sayName svg{display:inline-block;vertical-align:-1px;margin-right:3px}.bio .voiceBox button,.links3 button,.languages31 button{min-height:46px;min-width:0;border-radius:14px;margin:0;background:var(--panel)}
+.links3 button{display:flex;align-items:center;justify-content:space-between;gap:3px;padding:10px clamp(6px,2vw,14px);font-size:clamp(11px,3.2vw,14px);background:color-mix(in srgb,var(--accent) 15%,var(--panel));overflow-wrap:anywhere}
+.links3 button:after{content:"";width:6px;height:6px;flex:none;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);margin-right:4px;opacity:.73}
+.links3 button:last-child:nth-child(odd){grid-column:1/-1}
+.languages31{margin:10px 0 20px}
+.bio .seg button{min-width:0;min-height:44px;padding:7px 1px;font-size:clamp(11px,3.2vw,14px)}
 </style>
 <header><div class="row"><img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIj48cmVjdCB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgcng9IjQyIiBmaWxsPSIjMDkyYjMxIi8+PGcgdHJhbnNmb3JtPSJyb3RhdGUoLTEzIDkwIDkwKSI+PHJlY3QgeD0iNDEiIHk9IjI4IiB3aWR0aD0iOTgiIGhlaWdodD0iMTI0IiByeD0iMTciIGZpbGw9IiNiY2ZmNjkiLz48Y2lyY2xlIGN4PSI5MCIgY3k9IjkwIiByPSIzNCIgZmlsbD0iIzA5MmIzMSIvPjxwYXRoIGQ9Ik05MCA1OVE5NCA4NSAxMTkgOTBROTQgOTUgOTAgMTIxUTg2IDk1IDYxIDkwUTg2IDg1IDkwIDU5IiBmaWxsPSIjYmNmZjY5Ii8+PC9nPjwvc3ZnPgo=" alt=""><strong>PokéAtlas</strong></div><div class="row"><select id="who" aria-label="Perfil"><option>Perfil 1</option><option>Perfil 2</option></select><button id="theme" aria-label="Tema">◐</button><button onclick="settings()" aria-label="Ajustes">⚙</button></div></header><main></main><footer>Diseño AL · <a href="https://tcgdex.dev">TCGdex</a> · <a href="https://pokeapi.co">PokéAPI</a> · <a href="https://pokemontcg.io">Pokémon TCG API</a> · <a href="https://www.tcgplayer.com/product/108589">Ancient Mew</a> · <a href="https://tcgplayer.com">TCGplayer</a> · <a href="https://limitlesstcg.com/cards/MEP/120">Limitless</a> · <a href="https://pkmnlist.com">PkmnList</a> · Proyecto familiar no oficial<div id="status"></div></footer><nav></nav><dialog id="modal"><button style="float:right" onclick="modal.close()" aria-label="Cerrar">✕</button><section></section></dialog><div id="notice" hidden></div>
 <script>
@@ -198,7 +215,7 @@ function nameButtons(id){
  const forms=voiceIndex[id]
  if(!forms)return ''
  const choice=forms.length>1?'<select onchange="hush()" aria-label="Forma para escuchar">'+forms.map(([label],i)=>'<option value="'+i+'">'+safe(label)+'</option>').join('')+'</select>':''
- return '<div class="voiceBox" data-id="'+id+'"><div class="row"><small>Pokédex 3D Pro · Nombre</small>'+choice+'</div><div class="quick">'+['Español','Inglés'].map((name,i)=>'<button disabled class="sayName" onclick="pronounce(this,'+i+')">▶︎ '+name+'</button>').join('')+'</div><small role="status">Cargando voces…</small></div>'
+ return '<div class="voiceBox" data-id="'+id+'"><div class="row"><span>Escuchar nombre</span>'+choice+'</div><div class="quick">'+['Español','Inglés'].map((name,i)=>'<button disabled class="sayName" onclick="pronounce(this,'+i+')"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2 1L11 6 2 11Z"/></svg> '+name+'</button>').join('')+'</div><small role="status">Cargando voces…</small></div>'
 }
 async function warmNames(box){
  if(!box)return
@@ -350,7 +367,7 @@ function dex(key,glow=page===4&&sparkle){
  let m=formBy(key),id=baseId(m),family=branch(rootOf(byId(id))),color=tones[m[4][0]],best=m[5].indexOf(Math.max(...m[5]))
  discover(id)
  show(`<div class="bio" data-mon="${id}" style="--tone:${color}"><div class="portraitCard"><div><small>N.º ${String(id).padStart(4,'0')} · GEN. ${m[2]}</small><h2>${m[1]}</h2>${m[4].map(t=>'<b>'+types[t]+'</b>').join(' ')}<p>${m[7]} m${m[11]==='gmax'?' o más':' · '+m[8]+' kg'}</p></div><button class="expandMon" aria-label="Ampliar imagen de ${m[1]}" onclick="enlargeMon(${key},${!!glow})">${monImage(m,glow)}<span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15"/></svg></span></button></div>${formSwitch(m,glow)}
- <div class="quick"><button style="grid-column:1/-1" onclick="listen(${id})">♫ Sonido</button><button class="primary" onclick="myCards(${id})">${m[10]?'Cartas de la especie':'Sus cartas'}</button><button onclick="compare(${key},${key===id?(id===6?25:6):id})">Comparar</button></div>${nameButtons(id)}<small class="speechStatus" role="status"></small>
+ <div class="quick tools31"><button class="primary" onclick="listen(${id})">♫ Sonido</button><button onclick="myCards(${id})">Cartas</button><button onclick="compare(${key},${key===id?(id===6?25:6):id})">Comparar</button></div>${nameButtons(id)}<small class="speechStatus" role="status"></small>
  <div class="seg"><button class="active" onclick="switchTab(false)">Ficha</button><button onclick="switchTab(2)">Poderes</button><button onclick="switchTab(true)">Evoluciones</button></div>
  <div id="overview"><div id="extra20">${trainerTools(m)}</div><p>${variantFact(m,glow)}</p>${factsButtons3(id)}<div class="row" style="justify-content:space-between"><h3>Estadísticas base</h3><b class="total">Total ${m[5].reduce((a,b)=>a+b)}</b></div>${stats(m)}<small>Destaca en ${['puntos de salud','ataque','defensa','ataque especial','defensa especial','velocidad'][best]}. Escala de 0 a 255.</small>${affinity(m)}</div>
  <div id="powers" hidden>${powersOf(m)}</div><div id="lineage" hidden>${regionalLine(m)??(family.length>1?'<p><small>Toca una etapa para explorarla. Los requisitos pueden variar según el juego.</small></p>'+evoTree(id):'<p>Esta especie no tiene evoluciones registradas.</p>')}</div></div>`)
@@ -583,7 +600,13 @@ const pic=id=>'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/
 function scan(){main.innerHTML=`<h1>Escanear</h1><div class="box"><h3>Busca el número de abajo</h3><p>Acerca la cámara a la esquina inferior de la carta. Incluye los dos números y la diagonal. Evita los reflejos.</p><div class="actions"><label class="btn primary">Tomar foto<input hidden style="display:none" type="file" accept="image/*" capture="environment" onchange="readPhoto(this.files[0])"></label><label class="btn">Elegir foto<input style="display:none" type="file" accept="image/*" onchange="readPhoto(this.files[0])"></label></div><p id="ocr">Lectura experimental en este dispositivo. La foto no se sube ni se guarda.</p><form class="actions" onsubmit="event.preventDefault();go(1,this.elements.number.value)"><input name="number" required placeholder="Ej. 173/165 o Pikachu"><button>Buscar</button></form><small>Confirma el dibujo y la expansión antes de agregarla.</small></div>`}
 async function readPhoto(file){if(!file)return;let msg=$('#ocr'),field=$('[name=number]');msg.textContent='Leyendo… La primera vez puede tardar un poco.';try{if(!window.Tesseract)await new Promise((ok,no)=>{let s=document.createElement('script');s.onload=ok;s.onerror=no;s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';document.head.append(s)})
 let {data:{text}}=await Tesseract.recognize(file,'eng'),n=text.match(/\b\d{1,3}\s*\/\s*\d{1,3}\b/);if(!n)throw Error();field.value=n[0].replace(/\s/g,'');msg.textContent='Revisa el número y toca Buscar.'}catch{msg.textContent='No pude leerla. Prueba otra foto o escribe el número.'}}
-function settings(){show(`<h2>Ajustes</h2><button onclick="renameProfile()">Mi nombre y color</button><p>${safe($('#status').textContent)}</p><div class="actions"><button onclick="backup()">Guardar copia</button><label class="btn">Importar copia<input type="file" style="display:none" accept=".json" onchange="restore(this.files[0])"></label></div><label>Pesos por dólar para precios de referencia<input type="number" min="0" step=".01" value="${+ls.rate||''}" onchange="ls.rate=Math.max(0,+this.value)"></label><p>Los precios aparecen cuando TCGplayer ofrece una referencia para esa edición.</p><div id="cloud"></div>`);cloudUI()}
+function switchLanguage31(lang){
+ if(lang===document.documentElement.lang)return
+ ls.pokeLang=lang
+ sessionStorage.pokeReturn31=page
+ location.replace(lang==='en'?'./english.html':'./')
+}
+function settings(){show(`<h2>Ajustes</h2><b id="langTitle31">Idioma de la aplicación</b><div role="group" aria-labelledby="langTitle31" class="languages31">${['es','en'].map((code,i)=>`<button lang="${code}" aria-pressed="${document.documentElement.lang===code}" onclick="switchLanguage31('${code}')">${i?'English':'Español'}</button>`).join('')}</div><button onclick="renameProfile()">Mi nombre y color</button><p>${safe($('#status').textContent)}</p><div class="actions"><button onclick="backup()">Guardar copia</button><label class="btn">Importar copia<input type="file" style="display:none" accept=".json" onchange="restore(this.files[0])"></label></div><label>Pesos por dólar para precios de referencia<input type="number" min="0" step=".01" value="${+ls.rate||''}" onchange="ls.rate=Math.max(0,+this.value)"></label><p>Los precios aparecen cuando TCGplayer ofrece una referencia para esa edición.</p><div id="cloud"></div>`);cloudUI()}
 function backup(){let a=document.createElement('a');a.download='PokeAtlas.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(books)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 function valid(b){return Array.isArray(b)&&b.length==2&&b.every(o=>o&&typeof o=='object'&&!Array.isArray(o)&&Object.entries(o).every(([k,v])=>Object.hasOwn(cards,k)&&Number.isSafeInteger(v?.n)&&v.n>=0))}
 async function restore(f){try{let b=JSON.parse(await f.text());if(!valid(b))throw Error();if(confirm('¿Reemplazar los dos álbumes con esta copia?')){books=b;album=b[profile];persist();go(0)}}catch{alert('Copia no válida')}}
@@ -701,7 +724,9 @@ function affinity(m){
 }
 function trainerTools(m){
  const p=notebook(),id=baseId(m),k=m[0],info=bioInfo(m)
- return `<div class="actions" id="keep20"><button onclick="keep20(${k},false)">${p.fav.includes(id)?'★ Favorito':'☆ Favorito'}</button><button onclick="keep20(${k},true)">${p.teams[p.slot].includes(k)?'✓ En equipo':'+ Equipo'}</button><button onclick="size20(${k})">Ver tamaño</button></div><div class="actions"><button onclick="narrate(${k},'es',this)">♪ Leer ES</button><button onclick="narrate(${k},'en',this)">♪ Read EN</button><small>Voz sintética</small></div><p>${[info[3],district(m),habitats[info[1]],['','Legendario','Singular'][info[2]]].filter(Boolean).join(' · ')}</p>${roots20[id]?'<p><b>Posible origen del nombre</b><br>'+roots20[id]+'</p>':''}`
+ const icon=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`
+ const inTeam=p.teams[p.slot].includes(k)
+ return `<div id="keep20"><button aria-pressed="${p.fav.includes(id)}" onclick="keep20(${k},false)">${icon('M12 2l3 6.5 7 1-5 5 1.2 7L12 18l-6.2 3.5L7 14.5l-5-5 7-1Z')}Favorito</button><button aria-pressed="${inTeam}" onclick="keep20(${k},true)">${icon('M2 20v-2a6 5 0 0 1 12 0v2M8 3a3.5 3.5 0 1 0 .01 7A3.5 3.5 0 0 0 8 3M16 4a3 3 0 0 1 0 6M17 13q5 1 5 7')}${inTeam?'En equipo':'+ Equipo'}</button><button onclick="size20(${k})">${icon('M3 15L15 3l6 6L9 21zM6 12l2 2M9 9l3 3M12 6l2 2')}Tamaño</button></div><p>${[info[3],district(m),habitats[info[1]],['','Legendario','Singular'][info[2]]].filter(Boolean).join(' · ')}</p>${roots20[id]?'<p><b>Posible origen del nombre</b><br>'+roots20[id]+'</p>':''}`
 }
 function keep20(k,team){
  let p=notebook(),id=team?k:baseId(formBy(k)),a=team?p.teams[p.slot]:p.fav,i=a.indexOf(id)
@@ -710,21 +735,21 @@ function keep20(k,team){
  else a.push(id)
  jot(p);$('#extra20').innerHTML=trainerTools(formBy(k))
 }
-function narrate(k,l,btn){
- const stop=btn.dataset.reading;hush();cry?.pause()
- if(stop)return
- if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){btn.textContent='Voz no disponible';return}
- const m=formBy(k),id=baseId(m),[skills,moves]=m[10]?[m[13],m[14]]:powersData[id],en=l==='en',base=byId(id)
- const sections=[en?bioInfo(m)[4]:facts[id],m[11]==='gmax'?null:en?'Height in meters '+m[7]+'. Weight in kilograms '+m[8]:'Mide '+m[7]+' metros y pesa '+m[8]+' kilos',...(skills||[]).slice(0,1).map(x=>(en?englishSkills:abilityInfo)[Math.abs(x)]?.slice(0,2).join('. ')),...(moves||[]).slice(0,2).map(x=>(en?englishMoves:moveInfo)[x]?.slice(0,2).join('. ')),kids(id).length?(en?'Evolutions. ':'Evoluciones. ')+kids(id).map(x=>x[1]).join(', '):'']
- btn.dataset.reading=btn.textContent;btn.textContent='■ Detener'
- const read=()=>{if(!btn.dataset.reading)return
- const phrase=sections.shift()
- if(phrase===undefined){stopReader();return}
- if(!phrase)return read()
- const u=new SpeechSynthesisUtterance(phrase);u.lang=en?'en-US':'es-MX';u.rate=.92;u.onend=read;u.onerror=()=>{if(btn.dataset.reading)stopReader()};speechSynthesis.speak(u)}
- const name=sec.querySelectorAll('.sayName')[+en]
- if(name&&!name.disabled){name.click();btn.dataset.reading=en?'♪ Read EN':'♪ Leer ES';btn.textContent='■ Detener';localVoice.onended=()=>{name.removeAttribute('aria-busy');read()};localVoice.onerror=read}else read()
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 function stopReader(){document.querySelectorAll('[data-reading]').forEach(b=>{b.textContent=b.dataset.reading;delete b.dataset.reading})}
 function size20(k){
  const m=formBy(k),p=notebook(),h=p.height||125,scale=Math.max(h,m[7]*100),weight=m[8]
@@ -922,11 +947,11 @@ function factsButtons3(id){
  if(animalRows.some(x=>x[0]===id))items.push(['animal','Mundo real'])
  if(fossils3.some(x=>x[0]===rootOf(byId(id))[0]))items.push(['fossil','Fósil'])
  if(myths3.some(x=>x[2].includes(id)))items.push(['legend','Leyenda'])
- return '<div class="links3">'+items.map(([k,n])=>`<button onclick="room3('${k}',${id})">${n} ↗</button>`).join('')+'</div>'
+ return '<div class="links3">'+items.map(([k,n])=>`<button onclick="room3('${k}',${id})">${n}</button>`).join('')+'</div>'
 }
 function notes3(id){
  let m=byId(id),info=bioInfo(m)
- put3(m[1],info[3]+' · '+(habitats[info[1]]||district(m)),`<div class="intro3" style="--h:${tones[m[4][0]]}">${monImage(m,false)}<b>${typeText(m)}</b><p>${m[7]} m · ${m[8]} kg</p><button onclick="read3(this)">♪ Escuchar</button></div><div class="story3">${Object.entries(wildNotes[id]).map(([h,t])=>'<h3>'+h+'</h3><p>'+safe(t)+'</p>').join('')}</div><small>Entradas de la Pokédex de los videojuegos · PokéAPI. Información de la especie base.</small>${factsButtons3(id).replace(/<button[^>]+>Vida y hábitat ↗<\/button>/,'')}`)
+ put3(m[1],info[3]+' · '+(habitats[info[1]]||district(m)),`<div class="intro3" style="--h:${tones[m[4][0]]}">${monImage(m,false)}<b>${typeText(m)}</b><p>${m[7]} m · ${m[8]} kg</p><button onclick="read3(this)">♪ Escuchar</button></div><div class="story3">${Object.entries(wildNotes[id]).map(([h,t])=>'<h3>'+h+'</h3><p>'+safe(t)+'</p>').join('')}</div><small>Entradas de la Pokédex de los videojuegos · PokéAPI. Información de la especie base.</small>${factsButtons3(id).replace(/<button[^>]+>Vida y hábitat<\/button>/,'')}`)
 }
 function read3(btn){
  const active=btn.dataset.reading;hush();if(active)return
@@ -1150,6 +1175,12 @@ async function* artFiles3(files){
 
 
 statusText('Guardado en este dispositivo');render()
+if(sessionStorage.pokeReturn31!==undefined){
+ const back=Number(sessionStorage.pokeReturn31)
+ delete sessionStorage.pokeReturn31
+ if(back>=1&&back<=7)go(back)
+ settings()
+}
 if(project&&publicKey)import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm').then(async lib=>{db=lib.createClient(project,publicKey);uid=(await db.auth.getSession()).data.session?.user.id;cloudUI();sync()}).catch(()=>statusText('Nube sin conexión'))
 if('serviceWorker'in navigator&&location.protocol!='file:'){let controlled=!!navigator.serviceWorker.controller;navigator.serviceWorker.oncontrollerchange=()=>{if(controlled)location.reload()};navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{document.addEventListener('visibilitychange',()=>{if(!document.hidden){reg.update().catch(()=>{});sync()}})})}
 window.addEventListener('online',()=>sync());setInterval(()=>{if(!document.hidden&&!modal.open&&page!=2)sync()},60000)
