@@ -1,5 +1,12 @@
 # PokéAtlas · AL
 
+## PokéAtlas 4.0
+
+- En Inicio y Explorar encontrarás el mapa ilustrativo, la anatomía interactiva y las insignias. Las posiciones de las regiones son esquemáticas. Los grupos se basan en la generación de introducción. [Referencia de localidades iniciales](https://bulbapedia.bulbagarden.net/wiki/Hometown).
+- En Ajustes o en una ficha puedes activar Aprender en dos idiomas. Las observaciones proceden de entradas de videojuegos de [PokéAPI](https://github.com/PokeAPI/pokeapi/tree/master/data/v2/csv) con versiones en español e inglés. Los temas se clasifican por palabras clave. Hay 25 fichas de anatomía con puntos interactivos sobre el arte de la forma base.
+- En Evoluciones puedes seleccionar una ruta. Los requisitos varían según el juego. En Comparar puedes ordenar por peso o altura. La columna mide la altura y la ilustración conserva sus proporciones originales.
+- Los rangos dependen de las especies vistas. Las insignias, los récords de los retos y el progreso del cuaderno se calculan o se guardan localmente por perfil. No forman parte de la sincronización del álbum.
+
 ## PokéAtlas 3.1
 
 En Ajustes → Idioma de la aplicación elige Español o English. La preferencia se guarda en el dispositivo. Las dos versiones comparten perfiles, progreso, equipos y álbum. La ficha separa el sonido del Pokémon de la pronunciación de su nombre en ambos idiomas cuando hay grabaciones disponibles.
