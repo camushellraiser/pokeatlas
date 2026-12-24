@@ -22,6 +22,20 @@ Catálogo integrado a diciembre de 2026 de TCGdex (https://tcgdex.dev) y PokéAP
 Proyecto familiar no oficial. Pokémon y sus ilustraciones pertenecen a sus respectivos titulares.
 
 
+## PokéAtlas 3.0
+
+Explorar reúne la búsqueda por preguntas, el simulador de tipos, las gráficas interactivas, la comparación con animales, los mitos, los fósiles, las relaciones entre especies, la guía de episodios, la galería y el escáner visual. La sección Ficha enlaza a las vistas disponibles para esa especie.
+
+Las preguntas se resuelven en el navegador mediante reglas y filtros. El escáner compara el color y la forma con las 1,025 ilustraciones de referencia. La foto se procesa localmente. Las coincidencias son sugerencias, especialmente si hay fondos complejos o poses diferentes.
+
+En Juegos se admiten imágenes propias PNG y WebP transparentes, individuales o en ZIP estándar sin cifrar, nombradas por número o especie. Se encuadran y guardan en el navegador. Para usar solo la colección personalizada hacen falta suficientes imágenes distintas para el nivel elegido.
+
+Datos y referencias
+
+- [PokéAPI](https://github.com/PokeAPI/pokeapi/tree/master/data/v2/csv) y [sprites](https://github.com/PokeAPI/sprites) para las observaciones en español, las imágenes y los atributos. Las etiquetas temáticas se asignan por palabras clave y pueden ser aproximadas.
+- Bulbapedia, [debut en la serie](https://bulbapedia.bulbagarden.net/wiki/Pokemon_by_anime_debut), [mitos de Sinnoh](https://bulbapedia.bulbagarden.net/wiki/Sinnoh_myths) y [fósiles](https://bulbapedia.bulbagarden.net/wiki/Fossil). Los códigos identifican episodios de la serie y no incluyen todas las apariciones en películas o especiales.
+- Las fotografías de animales enlazan a su archivo de Wikimedia Commons para consultar autor y licencia. Los parecidos son comparaciones visuales y no declaraciones de los diseñadores.
+
 ## PokéAtlas 2.0
 
 La navegación prioriza la Pokédex. Cartas reúne colección, catálogo, escáner y álbum. Desde Inicio puedes entrar al museo, comparar hasta cuatro fichas, ver récords o descubrir una especie con pistas. Desliza en el museo para cambiar de especie, toca el dibujo para esconder los controles o usa las flechas con el teclado.
