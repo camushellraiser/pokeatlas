@@ -1,5 +1,11 @@
 # PokéAtlas · AL
 
+## PokéAtlas 3.1
+
+En Ajustes → Idioma de la aplicación elige Español o English. La preferencia se guarda en el dispositivo. Las dos versiones comparten perfiles, progreso, equipos y álbum. La ficha separa el sonido del Pokémon de la pronunciación de su nombre en ambos idiomas cuando hay grabaciones disponibles.
+
+Al publicar cambios de interfaz, actualiza tanto `index.html` como `english.html` y la versión de `sw.js`.
+
 Abre https://camushellraiser.github.io/pokeatlas/ en Safari. Usa Entrenador → Editar para elegir el nombre en cada dispositivo. Para instalar, selecciona Compartir → Añadir a pantalla de inicio.
 
 En cada publicación cambia la versión de sw.js para que la app detecte cambios al volver al primer plano. El índice está integrado en index.html. El modo sin conexión conserva el índice, las 12 imágenes destacadas y los datos de la Pokédex. Las otras ilustraciones, precios, sonidos y el lector de fotos requieren internet.
