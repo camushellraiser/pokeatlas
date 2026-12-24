@@ -1,6 +1,6 @@
 # PokéAtlas · AL
 
-Abre https://camushellraiser.github.io/pokeatlas/ en Safari. Usa Ajustes → Renombrar perfil para elegir el nombre en cada dispositivo. Para instalar, selecciona Compartir → Añadir a pantalla de inicio.
+Abre https://camushellraiser.github.io/pokeatlas/ en Safari. Usa Entrenador → Editar para elegir el nombre en cada dispositivo. Para instalar, selecciona Compartir → Añadir a pantalla de inicio.
 
 En cada publicación cambia la versión de sw.js para que la app detecte cambios al volver al primer plano. El índice está integrado en index.html. El modo sin conexión conserva el índice, las 12 imágenes destacadas y los datos de la Pokédex. Las otras ilustraciones, precios, sonidos y el lector de fotos requieren internet.
 
@@ -22,7 +22,15 @@ Catálogo integrado a diciembre de 2026 de TCGdex (https://tcgdex.dev) y PokéAP
 Proyecto familiar no oficial. Pokémon y sus ilustraciones pertenecen a sus respectivos titulares.
 
 
-## Juegos y voces en la versión 1.6
+## PokéAtlas 2.0
+
+La navegación prioriza la Pokédex. Cartas reúne colección, catálogo, escáner y álbum. Desde Inicio puedes entrar al museo, comparar hasta cuatro fichas, ver récords o descubrir una especie con pistas. Desliza en el museo para cambiar de especie, toca el dibujo para esconder los controles o usa las flechas con el teclado.
+
+Explorar organiza las especies por generación, con filtros de región, generación y tipo en los récords. Los datos de especie, las descripciones y los multiplicadores proceden de [PokéAPI](https://github.com/PokeAPI/pokeapi/tree/master/data/v2/csv). La relación con la [geografía real](https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_world_in_relation_to_the_real_world) es orientativa. Los posibles orígenes de nombres son interpretaciones de una selección. Las voces del dispositivo leen el texto en español e inglés. Su disponibilidad depende del sistema.
+
+Cada perfil tiene un registro local de descubrimientos, favoritos, equipos, misiones y estatura opcional. Los 125 cm iniciales son un ejemplo. Estos datos no se incluyen en la copia ni en la sincronización del álbum. La altura dibujada es orientativa, las barras usan los datos de cada ficha. La cobertura del equipo supone ataques de sus propios tipos y no considera habilidades ni objetos.
+
+## Juegos y voces
 
 Cada juego tiene 24 niveles en cuatro dificultades. El memorama incluye 3, 4, 6 u 8 parejas. Los otros juegos proponen 3, 5, 7 u 8 retos por nivel. El progreso se guarda por perfil en este dispositivo. Puedes agregar dibujos transparentes en PNG o WebP nombrados por número de Pokédex o nombre de especie. Los dibujos quedan en IndexedDB y no forman parte de la copia del álbum.
 
