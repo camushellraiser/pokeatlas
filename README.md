@@ -1,5 +1,9 @@
 # PokéAtlas · AL
 
+## PokéAtlas 4.1.1
+
+En pantallas de hasta 720 px, Explorar se divide en Descubrir, Investigación y Regiones. Investigación reúne ocho accesos, incluidos Descubiertos y Pendientes. Regiones muestra el avance por generación y un acceso al mapa. En pantallas más amplias las secciones siguen visibles en una sola página.
+
 ## PokéAtlas 4.1
 
 Inicio → Pregúntale a la Pokédex ofrece preguntas sobre curiosidades, tipos, estadísticas y récords. En cada ficha, el botón de preguntas abre sugerencias sobre esa especie. Prueba «¿Cuánto pesa Pikachu?» y después «¿Y cuánto mide?».
