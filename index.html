@@ -250,6 +250,72 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
 .ask42{display:flex;align-items:center;text-align:left;width:100%;gap:10px;background:linear-gradient(115deg,#10394a,#156159);color:white;padding:14px 12px;margin:14px 0;border:0;border-radius:16px}
 .ask42 b{flex:1}.ask42 svg{color:#bcff69}
 @media(max-width:370px){#inside3 #askForm3{grid-template-columns:1fr}#askForm3 button{min-height:44px}}
+.hub411 .bar411{display:none}
+.research411{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+.research411 button{display:flex;align-items:flex-start;flex-direction:column;position:relative;justify-content:flex-start;text-align:left;border-radius:20px;padding:15px;background:linear-gradient(125deg,color-mix(in srgb,hsl(var(--hue) 85% 62%) 12%,var(--panel)),var(--panel));border:1px solid color-mix(in srgb,hsl(var(--hue) 75% 57%) 23%,var(--line))}
+.research411 button:after{content:'';position:absolute;right:16px;top:25px;width:7px;height:7px;transform:rotate(45deg);border:solid var(--mut);border-width:1.8px 1.8px 0 0}
+.research411 span{display:grid;place-items:center;width:39px;height:39px;border-radius:13px;background:hsl(var(--hue) 85% 87%);color:hsl(var(--hue) 74% 26%);margin-bottom:10px}
+.dark .research411 span{background:hsl(var(--hue) 75% 62% / .17);color:hsl(var(--hue) 95% 76%)}
+.research411 b{font-size:17px;line-height:1.15;letter-spacing:-.025em;text-wrap:balance}
+.research411 small{font-size:13px;margin-top:5px;font-weight:550;color:var(--mut)}
+.hub411 button:active{opacity:.78}
+.hub411 .regions button{padding:16px 18px;background:radial-gradient(circle at 86% 32%,#ffffff19 0 17%,transparent 17.5% 21%,#ffffff19 21.2% 21.5%,transparent 22%),linear-gradient(115deg,#0b263c 14%,hsl(var(--tone) 65% 31%));border:none;border-radius:21px}
+.hub411 .regions h2{margin:5px 0 2px;font-size:24px;letter-spacing:-.03em}
+.hub411 .regions span{display:block;max-width:65%;font-size:13px;font-weight:550}
+.hub411 .regions img{right:3%;top:3%;height:70%;width:31%;filter:none}
+.hub411 .regions div{display:flex;align-items:center;gap:14px;margin-top:12px}
+.hub411 .regions div b{font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hub411 .regions progress{margin:0;flex:1;min-width:0;height:6px;border:0;appearance:none;-webkit-appearance:none;border-radius:6px;background:#ffffff40;overflow:hidden}
+.hub411 .regions progress::-webkit-progress-bar{background:transparent}
+.hub411 .regions progress::-webkit-progress-value{background:#bcff80;border-radius:6px}
+.map411{display:flex;align-items:center;gap:12px;width:100%;padding:14px 17px;background:var(--panel);border-radius:18px;font-size:15px}
+.map411 strong{margin-left:auto;font-size:20px}
+@media(max-width:720px){
+.hub411 h1{margin:0 0 13px;font-size:29px;letter-spacing:-.04em}
+.hub411 .bar411{display:grid;grid-template-columns:1fr 1.26fr 1fr;border:1px solid var(--line);background:var(--panel);padding:4px;gap:3px;border-radius:19px;margin:0 0 14px}
+.hub411 .bar411 button{border:none;padding:6px 1px;border-radius:14px;min-height:44px;font-size:clamp(12px,3.35vw,15px);background:transparent;color:var(--mut);white-space:nowrap}
+.hub411 .bar411 [aria-pressed=true]{background:var(--accent);color:#092b31}
+.hub411 .panel411:not(.selected411),.hub411 .panel411>h2{display:none}
+.hub411 .research411{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0}
+.research411 button{padding:clamp(11px,3.2vw,16px);min-height:clamp(110px,14dvh,137px)}
+.research411 b{font-size:clamp(14px,3.75vw,17px)}
+.research411 small{font-size:clamp(12px,3vw,14px)}
+.hub411 .regions{gap:10px}
+body:has(.hub411){padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+body:has(.hub411) nav{padding:5px;bottom:max(6px,env(safe-area-inset-bottom));box-shadow:0 0 0 1px #ffffff14,0 10px 25px #021b2766}
+body:has(.hub411) nav button{padding:7px 0;min-height:48px}
+}
+@media(max-width:550px){
+.hub411 .rooms3 button:not(:first-child):not(:last-child){min-height:145px;padding:11px 12px 14px}
+.hub411 .rooms3 button:not(:first-child):not(:last-child) img{height:clamp(64px,18vw,84px)}
+.hub411 .rooms3 b{font-size:clamp(16px,4.2vw,19px)}
+.hub411 .rooms3 small{margin-top:5px}
+.hub411 .rooms3 button:first-child,.hub411 .rooms3 button:last-child:not(:first-child){min-height:106px;border-radius:19px;padding:15px 36% 15px 15px}
+.hub411 .rooms3 button:last-child:not(:first-child) img{height:86%;top:7%}
+}
+@media(max-height:800px) and (max-width:720px){
+.research411 span{width:33px;height:33px;margin-bottom:7px;border-radius:11px}
+.research411 svg{width:21px;height:21px}
+.research411 button{min-height:98px;padding:10px 12px}
+.research411 button:after{top:22px}
+}
+header #who{appearance:none;-webkit-appearance:none;color:var(--ink);background-color:var(--panel);background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-size:5px 5px;background-position:calc(100% - 15px) 50%,calc(100% - 10px) 50%;background-repeat:no-repeat;padding:10px 27px 10px 10px;text-overflow:ellipsis;min-height:44px}
+@media(max-height:725px) and (max-width:720px){
+ body:has(.hub411) header{padding:9px 0}
+ .hub411 h1{font-size:23px;margin-bottom:8px}
+ .hub411 .bar411{margin-bottom:9px}
+ .hub411 .research411{gap:7px;margin-top:0;grid-auto-rows:1fr}
+ .research411 button{min-height:0;padding:8px 10px}
+ .research411 span{width:28px;height:28px;margin-bottom:5px;border-radius:9px}
+ .research411 svg{width:18px;height:18px}
+ .research411 small{margin-top:3px}
+ .research411 button:after{top:17px}
+}
+@media(max-width:360px){.research411 b{font-size:13px}.research411 small{font-size:11.5px}}
+@media(max-width:720px){.hub411 .regions img{filter:none}.hub411 .research411{grid-auto-rows:1fr}}
+
+@media(max-width:370px){header #who{font-size:13px;padding-left:7px;padding-right:22px;width:84px}}
+@media(max-height:725px) and (max-width:720px){body:has(.research411):has(.selected411 .research411) footer{margin-top:calc(125px + env(safe-area-inset-bottom))}}
 </style>
 <header><div class="row"><img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIj48cmVjdCB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgcng9IjQyIiBmaWxsPSIjMDkyYjMxIi8+PGcgdHJhbnNmb3JtPSJyb3RhdGUoLTEzIDkwIDkwKSI+PHJlY3QgeD0iNDEiIHk9IjI4IiB3aWR0aD0iOTgiIGhlaWdodD0iMTI0IiByeD0iMTciIGZpbGw9IiNiY2ZmNjkiLz48Y2lyY2xlIGN4PSI5MCIgY3k9IjkwIiByPSIzNCIgZmlsbD0iIzA5MmIzMSIvPjxwYXRoIGQ9Ik05MCA1OVE5NCA4NSAxMTkgOTBROTQgOTUgOTAgMTIxUTg2IDk1IDYxIDkwUTg2IDg1IDkwIDU5IiBmaWxsPSIjYmNmZjY5Ii8+PC9nPjwvc3ZnPgo=" alt=""><strong>PokéAtlas</strong></div><div class="row"><select id="who" aria-label="Perfil"><option>Perfil 1</option><option>Perfil 2</option></select><button id="theme" aria-label="Tema">◐</button><button onclick="settings()" aria-label="Ajustes">⚙</button></div></header><main></main><footer>Diseño AL · <a href="https://tcgdex.dev">TCGdex</a> · <a href="https://pokeapi.co">PokéAPI</a> · <a href="https://pokemontcg.io">Pokémon TCG API</a> · <a href="https://www.tcgplayer.com/product/108589">Ancient Mew</a> · <a href="https://tcgplayer.com">TCGplayer</a> · <a href="https://limitlesstcg.com/cards/MEP/120">Limitless</a> · <a href="https://pkmnlist.com">PkmnList</a> · Proyecto familiar no oficial<div id="status"></div></footer><nav></nav><dialog id="modal"><button style="float:right" onclick="modal.close()" aria-label="Cerrar">✕</button><section></section></dialog><div id="notice" hidden></div>
 <script>
@@ -770,12 +836,43 @@ function surprise(n){
  const m=mons[(dayIndex()*37+23)%mons.length]
  show(`<h2>Descubrimiento del día</h2>${['Generación '+m[2],m[7]+' m · '+m[8]+' kg','Tipo '+typeText(m),bioInfo(m)[3]||m[1][0]+'…'].slice(0,n).map((v,i)=>'<p class="panel20">Pista '+(i+1)+'　'+v+'</p>').join('')}${n<4?'<button onclick="surprise('+(n+1)+')">Otra pista</button>':''} <button class="primary" onclick="dex(${m[0]})">Descubrir</button>`)
 }
+let explorerTab=0
+function pickPanel(i,reset=true){
+ explorerTab=i
+ const root=$('.hub411')
+ root.querySelectorAll('.bar411 button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+ root.querySelectorAll('.panel411').forEach((el,j)=>el.classList.toggle('selected411',i===j))
+ if(reset)scrollTo(0,0)
+}
+function research411(p){
+ const seen=new Set(p.seen),lang=T4
+ const labels=lang(['Récords','Laboratorio','Evoluciones','Origen de nombres','Legendarios','Singulares','Descubiertos','Pendientes'],['Records','Lab','Evolutions','Name origins','Legendary','Mythical','Discovered','Undiscovered'])
+ const tally=fn=>mons.filter(fn).length
+ const notes=[lang('Los 10 mejores','Top 10'),lang('Compara hasta 4','Compare up to 4'),tally(m=>!m[6]&&kids(m[0]).length)+lang(' familias',' families'),tally(m=>roots20[m[0]])+lang(' nombres',' names'),...[1,2].map(n=>tally(m=>bioInfo(m)[2]===n)+' Pokémon'),seen.size+' / '+mons.length,(mons.length-seen.size)+' / '+mons.length]
+ const handlers=['records()','compare()',...['evo','words','legend','myth','seen','missing'].map(k=>"collection20('"+k+"')")]
+ const paths=[
+ 'M7 3h10v6a5 5 0 0 1-10 0zM7 5H3q0 7 5 7M17 5h4q0 7-5 7M12 14v5M8 21h8M10 19h4',
+ 'M8 3h8m-6 0v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14q2-2 4 0t4 0M11 17h.1',
+ 'M9 3h6v5H9zM12 8v4M5 16v-4h14v4M2 16h6v5H2zM16 16h6v5h-6z',
+ 'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14M5 9l4 1M5 13l4 1M15 10l4-1M15 14l4-1',
+ 'M3 6l4 4 5-7 5 7 4-4-2 11H5zM6 21h12M12 11v2',
+ 'M12 2l2.4 7.4L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.6zM19 2v4M17 4h4',
+ 'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M8 12l3 3 5-6',
+ 'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0M15 15l6 6M8 8a2 2 0 1 1 3 1.7l-1 1.1M10 13h.1']
+ return `<div class="research411">${labels.map((s,i)=>`<button style="--hue:${[40,177,258,210,18,322,146,201][i]}" onclick="${handlers[i]}"><span><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[i]}"/></svg></span><b>${s}</b><small>${notes[i]}</small></button>`).join('')}</div>`
+}
 function explore(){
- const p=notebook()
- main.innerHTML=`<h1>Explorar</h1>${launch4()}${doors3()}<h2>Investigación</h2><div class="actions"><button class="primary" onclick="records()">Récords</button><button onclick="compare()">Laboratorio</button><button onclick="collection20('evo')">Evoluciones</button><button onclick="collection20('legend')">Legendarios</button><button onclick="collection20('myth')">Singulares</button><button onclick="collection20('missing')">Pendientes</button><button onclick="collection20('words')">Origen de nombres</button></div><h2>Atlas de regiones</h2><p>Cada grupo reúne las especies introducidas en esa generación. Descubre los lugares que inspiraron sus paisajes.</p><div class="regions">${zones.slice(1).map((z,i)=>{
+ const p=notebook(),tabs=T4(['Descubrir','Investigación','Regiones'],['Discover','Research','Regions'])
+ main.innerHTML=`<div class="hub411"><h1>${T4('Explorar','Explore')}</h1><div class="bar411" role="group" aria-label="${T4('Secciones','Sections')}">${tabs.map((n,i)=>`<button onclick="pickPanel(${i})" aria-pressed="${i===explorerTab}">${n}</button>`).join('')}</div>
+ <div class="panel411">${launch4()}${doors3()}</div>
+ <div class="panel411"><h2>${tabs[1]}</h2>${research411(p)}</div>
+ <div class="panel411 atlas411"><h2>${T4('Atlas de regiones','Region atlas')}</h2><button class="map411" onclick="room3('world',1)">${glyph4(0)}${T4('Mapa de las 9 regiones','Map of all 9 regions')}<strong>→</strong></button>
+ <div class="regions">${zones.slice(1).map((z,i)=>{
  const list=mons.filter(m=>m[2]===i+1),count=list.filter(x=>p.seen.includes(x[0])).length
- return `<button style="--tone:${[153,30,212,264,332,198,16,238,350][i]}" onclick="collection20(${i+1})"><small>GENERACIÓN 0${i+1}</small><h2>${z}</h2>${places[i+1]}${monImage(list[0],false)}${bar(count,list.length)}<small>${count} de ${list.length} descubiertos</small></button>`
- }).join('')}</div><p><small>Hisui aparece en la generación VIII. Algunas especies proceden de otras zonas. <a href="https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_world_in_relation_to_the_real_world" target="_blank" rel="noopener">Inspiraciones geográficas ↗</a></small></p>`
+ return `<button style="--tone:${[153,30,212,264,332,198,16,238,350][i]}" onclick="collection20(${i+1})"><small>${T4('GENERACIÓN','GENERATION')} 0${i+1}</small><h2>${z}</h2><span>${places[i+1]}</span>${monImage(list[0],false,true)}<div>${bar(count,list.length)}<b>${count} / ${list.length}</b></div></button>`
+ }).join('')}</div>
+<p><small>Hisui aparece en la generación VIII. Algunas especies proceden de otras zonas. <a href="https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_world_in_relation_to_the_real_world" target="_blank" rel="noopener">Inspiraciones geográficas ↗</a></small></p></div></div>`
+ pickPanel(explorerTab,false)
 }
 function collection20(k){
  const p=notebook(),sets20={legend:['Legendarios',m=>bioInfo(m)[2]===1],myth:['Singulares',m=>bioInfo(m)[2]===2],missing:['Pendientes',m=>!p.seen.includes(m[0])],words:['Origen de nombres',m=>roots20[m[0]]],evo:['Centro de evoluciones',m=>!m[6]&&kids(m[0]).length],seen:['Mi expedición',m=>p.seen.includes(m[0])]}
