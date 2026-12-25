@@ -238,6 +238,18 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
 #inside3 #anatFind{border-radius:16px;min-height:46px}
 @media(max-width:370px){.anatGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:620px){.anatGrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+#inside3 #askForm3{display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:stretch;gap:8px;margin:16px 0}
+#askForm3 button{white-space:nowrap;word-break:normal;overflow-wrap:normal;min-height:48px;padding:10px 14px}
+#inside3 #askInput3{min-width:0;box-sizing:border-box;width:100%;padding:10px}
+#answer3 .note3{white-space:pre-line;line-height:1.48;background:color-mix(in srgb,var(--accent) 13%,var(--panel));padding:17px;border-radius:18px;font-size:16px}
+#ideas42>details,#related42 details{border-top:1px solid var(--line);margin:12px 0}
+#ideas42 summary,#related42 summary{font-weight:750;font-size:17px}
+#ideas42 details details summary,#related42 summary{font-size:14px}
+#ideas42 .questions3 button,#related42 .questions3 button{min-height:48px;border-radius:16px;line-height:1.35}
+.ask42{display:flex;align-items:center;text-align:left;width:100%;gap:10px;background:linear-gradient(115deg,#10394a,#156159);color:white;padding:14px 12px;margin:14px 0;border:0;border-radius:16px}
+.ask42 b{flex:1}.ask42 svg{color:#bcff69}
+@media(max-width:370px){#inside3 #askForm3{grid-template-columns:1fr}#askForm3 button{min-height:44px}}
 </style>
 <header><div class="row"><img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIj48cmVjdCB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgcng9IjQyIiBmaWxsPSIjMDkyYjMxIi8+PGcgdHJhbnNmb3JtPSJyb3RhdGUoLTEzIDkwIDkwKSI+PHJlY3QgeD0iNDEiIHk9IjI4IiB3aWR0aD0iOTgiIGhlaWdodD0iMTI0IiByeD0iMTciIGZpbGw9IiNiY2ZmNjkiLz48Y2lyY2xlIGN4PSI5MCIgY3k9IjkwIiByPSIzNCIgZmlsbD0iIzA5MmIzMSIvPjxwYXRoIGQ9Ik05MCA1OVE5NCA4NSAxMTkgOTBROTQgOTUgOTAgMTIxUTg2IDk1IDYxIDkwUTg2IDg1IDkwIDU5IiBmaWxsPSIjYmNmZjY5Ii8+PC9nPjwvc3ZnPgo=" alt=""><strong>PokéAtlas</strong></div><div class="row"><select id="who" aria-label="Perfil"><option>Perfil 1</option><option>Perfil 2</option></select><button id="theme" aria-label="Tema">◐</button><button onclick="settings()" aria-label="Ajustes">⚙</button></div></header><main></main><footer>Diseño AL · <a href="https://tcgdex.dev">TCGdex</a> · <a href="https://pokeapi.co">PokéAPI</a> · <a href="https://pokemontcg.io">Pokémon TCG API</a> · <a href="https://www.tcgplayer.com/product/108589">Ancient Mew</a> · <a href="https://tcgplayer.com">TCGplayer</a> · <a href="https://limitlesstcg.com/cards/MEP/120">Limitless</a> · <a href="https://pkmnlist.com">PkmnList</a> · Proyecto familiar no oficial<div id="status"></div></footer><nav></nav><dialog id="modal"><button style="float:right" onclick="modal.close()" aria-label="Cerrar">✕</button><section></section></dialog><div id="notice" hidden></div>
 <script>
@@ -452,7 +464,7 @@ function dex(key,glow=page===4&&sparkle){
  show(`<div class="bio" data-mon="${id}" style="--tone:${color}"><div class="portraitCard">${landscape4(m)}<div><small>N.º ${String(id).padStart(4,'0')} · GEN. ${m[2]}</small><h2>${m[1]}</h2>${m[4].map(t=>'<b>'+types[t]+'</b>').join(' ')}<p>${m[7]} m${m[11]==='gmax'?' o más':' · '+m[8]+' kg'}</p></div><button class="expandMon" aria-label="Ampliar imagen de ${m[1]}" onclick="enlargeMon(${key},${!!glow})">${monImage(m,glow,true)}<span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15"/></svg></span></button></div>${formSwitch(m,glow)}
  <div class="quick tools31"><button class="primary" onclick="listen(${id})">♫ Sonido</button><button onclick="myCards(${id})">Cartas</button><button onclick="compare(${key},${key===id?(id===6?25:6):id})">Comparar</button></div>${nameButtons(id)}<small class="speechStatus" role="status"></small>
  <div class="seg"><button class="active" onclick="switchTab(false)">Ficha</button><button onclick="switchTab(2)">Poderes</button><button onclick="switchTab(true)">Evoluciones</button></div>
- <div id="overview"><div id="extra20">${trainerTools(m)}</div>${actions4(m)}<p>${variantFact(m,glow)}</p>${factsButtons3(id)}<div class="row" style="justify-content:space-between"><h3>Estadísticas base</h3><b class="total">Total ${m[5].reduce((a,b)=>a+b)}</b></div>${stats(m)}<small>Destaca en ${['puntos de salud','ataque','defensa','ataque especial','defensa especial','velocidad'][best]}. Escala de 0 a 255.</small>${affinity(m)}</div>
+ <div id="overview"><div id="extra20">${trainerTools(m)}</div><button class="ask42" onclick="room3('ask',${m[0]})">${glyph4(5)}<b>${T4('Preguntas sobre ','Ask about ')}${m[1]}</b> →</button>${actions4(m)}<p>${variantFact(m,glow)}</p>${factsButtons3(id)}<div class="row" style="justify-content:space-between"><h3>Estadísticas base</h3><b class="total">Total ${m[5].reduce((a,b)=>a+b)}</b></div>${stats(m)}<small>Destaca en ${['puntos de salud','ataque','defensa','ataque especial','defensa especial','velocidad'][best]}. Escala de 0 a 255.</small>${affinity(m)}</div>
  <div id="powers" hidden>${powersOf(m)}</div><div id="lineage" hidden>${regionalLine(m)===null?path4(id):""}${regionalLine(m)??(family.length>1?'<p><small>Toca una etapa para explorarla. Los requisitos pueden variar según el juego.</small></p>'+evoTree(id):'<p>Esta especie no tiene evoluciones registradas.</p>')}${forms4(id)}</div></div>`)
  warmNames(sec.querySelector(".voiceBox"))
 
@@ -1143,37 +1155,179 @@ function charts3(mode){
  }
  s.onchange=draw;draw()
 }
-function ask3(){
- const ideas=['¿Por qué Charizard no es dragón?','¿Quién es más rápido que Pikachu?','¿Cuántos son de agua y hielo?','¿Cuál es el más pesado?','¿Por qué Eevee tiene tantas evoluciones?','¿Quién es más alto que yo?']
- put3('Pregúntale a la Pokédex','Busca por tipos, características y récords, o toca una pregunta.',`<form id="askForm3"><input type="search" id="askInput3" maxlength="120" placeholder="¿Qué quieres saber?" required><button class="primary">Buscar</button></form><div id="answer3" aria-live="polite"></div><div class="questions3">${ideas.map((s,i)=>'<button data-idea="'+i+'">'+s+'</button>').join('')}</div><small>Respuestas calculadas con los datos de esta Pokédex. No es un chat de inteligencia artificial.</small>`)
- const input=$('#askInput3'),out=$('#answer3')
- function answer(){
- const q=norm(input.value).replace(/[^a-z0-9 ]/g,' ').trim(),words=q.split(/ +/),target=mons.slice().sort((a,b)=>b[1].length-a[1].length).find(m=>(' '+q+' ').includes(' '+norm(m[1])+' '))
- let rows=[],msg='',caption=m=>typeText(m)
- const metric=/rapido|velocidad|veloz|lento/.test(q)?5:/pesad|peso|liger/.test(q)?8:/alto|grande|altura|pequen|bajo|mide/.test(q)?7:/ataque/.test(q)?1:/defensa/.test(q)?2:null
- const ts=indices.filter(t=>words.includes(norm(types[t])))
- if(q.includes('charizard')&&q.includes('dragon')){msg='Charizard es de tipo Fuego y Volador. Tener aspecto de dragón no determina el tipo. Al megaevolucionar a Mega Charizard X, cambia Volador por Dragón.';rows=optionsFor(6)}
- else if(q.includes('eevee')&&q.includes('evol')){msg='Eevee tiene una estructura genética inestable. Distintas piedras, la amistad y otras condiciones permiten que tome ocho caminos diferentes.';rows=kids(133);caption=m=>m[9]}
- else if(target&&q.includes('evol')){rows=branch(rootOf(target));msg='Familia de '+target[1];caption=m=>m[9]||'Etapa inicial'}
- else if(target&&/debil|vulnerable/.test(q)){msg='Los ataques que más afectan a '+target[1]+' son '+(indices.filter(t=>efficacy(target,t)>1).map(t=>types[t]+' ×'+efficacy(target,t)).join(', ')||'ninguno por sus tipos')+'.';rows=[target]}
- else if(metric!==null){
- const f=m=>metric>6?m[metric]:m[5][metric],dir=/lento|liger|pequen|bajo|menos/.test(q)?-1:1,me=metric===7&&words.includes('yo'),base=me?notebook().height/100:target?f(target):null
- caption=m=>shortNum(f(m))+(metric===8?' kg':metric===7?' m':' puntos')
- if(me&&!base){msg='Primero guarda tu estatura en Ver tamaño, dentro de una ficha.';rows=[byId(25)]}
- else if(target&&!q.includes(' que ')){rows=[target];msg=target[1]+' · '+caption(target)}
- else{rows=mons.filter(m=>(base===null||(f(m)-base)*dir>0)&&ts.every(t=>m[4].includes(t))).sort((a,b)=>dir*(f(b)-f(a)))
- msg=base!==null?rows.length+' especies cumplen la comparación con '+(me?shortNum(base)+' m':target[1]+' ('+caption(target)+')')+'.':'Primeros lugares de la Pokédex'}
- }else if(target){rows=[target];msg=facts[target[0]]}
- else if(ts.length){rows=mons.filter(m=>ts.every(t=>m[4].includes(t)));msg=rows.length+' especies de tipo '+ts.map(t=>types[t]).join(' y ')+'.'}
- else{rows=mons.filter(m=>traitSearch(m,q));msg=rows.length?'Encontré '+rows.length+' coincidencias.':'Prueba con el nombre de una especie, tipos o una de las preguntas de abajo.'}
- out.innerHTML='<div class="note3">'+safe(msg)+'</div>'+list3(rows.slice(0,8),'open3',caption)+(rows.length>8?'<button id="all3">Ver las '+rows.length+' coincidencias</button>':'')
- if(!rows.length)out.querySelector('p')?.remove()
- if($('#all3'))$('#all3').onclick=()=>rowsFor3('Resultados',rows)
- book3.scrollTop=0
+const qClean=s=>norm(s).replace(/♀/g,' female ').replace(/♂/g,' male ').replace(/[^a-z0-9]+/g,' ').trim()
+const qNames=expanded.map(m=>[qClean(m[1]),m]).sort((a,b)=>b[0].length-a[0].length)
+function qDistance(a,b){
+ let row=Array.from({length:b.length+1},(_,i)=>i),last
+ for(let i=1;i<=a.length;i++){
+ const next=[i]
+ for(let j=1;j<=b.length;j++){
+ next[j]=Math.min(row[j]+1,next[j-1]+1,row[j-1]+(a[i-1]!==b[j-1]))
+ if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])next[j]=Math.min(next[j],last[j-2]+1)
  }
- $('#askForm3').onsubmit=e=>{e.preventDefault();answer()}
- book3.querySelectorAll('[data-idea]').forEach(b=>b.onclick=()=>{input.value=b.textContent;answer()})
+ last=row;row=next
+ }
+ return row[b.length]
 }
+function qEntities(q){
+ let rest=' '+q+' ',found=[],cor=[]
+ const add=(pos,m)=>{if(!found.some(x=>x.m===m))found.push({pos,m})}
+ for(const [s,m] of qNames){
+ const i=rest.indexOf(' '+s+' ')
+ if(i<0||!s)continue
+ add(i,m);rest=rest.replace(' '+s+' ',' '.repeat(s.length+2))
+ }
+ const num=q.match(/^(?:(?:numero|number|no|pokemon|pokedex) )?0*(\d{1,4})$/)
+ if(num&&byId(+num[1]))add(0,byId(+num[1]))
+ for(const match of rest.matchAll(/[a-z]{4,}/g)){
+ const w=match[0]
+ if([...types,...colorsES,...zones].some(v=>norm(v)===w)||w.length>14||/^(?:pokemon|pokemones|electrico|electrica|electric|abilities|attack|legendario|especie|region|defensa|tienen|power|tiene|cuanto|cuantos|pesa|come|tipo|peso|mide|alto|alta|agua|rojo|peso|poder|hielo|vuela|puede|piedra|dragon|where|does|what|type|fire|more|fast|from|with|strong|water|este|esta|miedo|debil|medio|edad|como|poderes|puntos|evoluciona|cual|quien|verde|sobre|vida|vive|velo[z]|ataca|ataque|pesado|mejor|normal|rapido|fuego|hada|planta|tierra|bicho|como|para|formas|amarillo|pesan|tall|than|evolve|much|when|many|weight|taller|grass|height|weak|light|speed|power|powers|moves|best|wins|which|form|name|about)$/.test(w))continue
+ const candidates=[]
+ for(const [s,m] of qNames){
+ if(m[10]||s[0]!==w[0]||s.length<5||Math.abs(s.length-w.length)>2)continue
+ const d=qDistance(w,s)
+ if(d<=(w.length>=8?2:1))candidates.push([d+(s.slice(0,3)===w.slice(0,3)?0:0.2),m])
+ }
+ candidates.sort((a,b)=>a[0]-b[0])
+ if(candidates.length&&candidates[0][0]!==candidates[1]?.[0]){
+ const m=candidates[0][1];add(match.index,m);cor.push(m[1]);rest=rest.replace(w,' '.repeat(w.length))
+ }
+ }
+ return [found.sort((a,b)=>a.pos-b.pos).map(x=>x.m),rest.trim(),cor]
+}
+function qWhy(){
+ const t=T4
+ return [
+ [6,/dragon/,t('¿Por qué Charizard no es dragón?','Why isn’t Charizard a Dragon type?'),t('Aunque parece un dragón, Charizard es Fuego y Volador. Cuando se transforma en Mega Charizard X, cambia Volador por Dragón.','Charizard looks like a dragon but is Fire and Flying. When it becomes Mega Charizard X, Dragon replaces Flying.')],
+ [133,/evol|forma|form|cambi/,t('¿Por qué Eevee tiene tantas evoluciones?','Why does Eevee have so many evolutions?'),t('Su ADN es inestable. Las piedras, la amistad y otras condiciones le permiten seguir ocho caminos distintos.','Its DNA is unstable. Stones, friendship and other conditions let it follow eight different paths.')],
+ [25,/evol|ash|raichu/,t('¿Por qué el Pikachu de Ash no evoluciona?','Why doesn’t Ash’s Pikachu evolve?'),t('El compañero de Ash elige seguir siendo Pikachu. En los videojuegos puedes usar una Piedra Trueno para que evolucione a Raichu.','Ash’s partner chooses to stay Pikachu. In the games, a Thunder Stone can turn Pikachu into Raichu.')],
+ [25,/mejilla|electric|rayo|cheek|spark/,t('¿Dónde guarda Pikachu la electricidad?','Where does Pikachu store electricity?'),t('En dos bolsitas en las mejillas. Cuando se siente amenazado, puede liberar la electricidad que guardó.','In two small sacs in its cheeks. When threatened, it can release the electricity it stored.')],
+ [1,/semilla|planta|seed|bulb|lomo|back/,t('¿Para qué sirve la semilla de Bulbasaur?','What is the seed on Bulbasaur’s back for?'),t('Al nacer obtiene nutrientes de la semilla que lleva en el lomo. Eso le ayuda a crecer.','When it hatches, the seed on its back provides nutrients that help it grow.')],
+ [4,/cola|fuego|llama|tail|flame|fire/,t('¿Qué nos dice la llama de Charmander?','What does Charmander’s flame tell us?'),t('La llama de la cola indica su fuerza vital. Cuando tiene mucha energía, la llama arde con fuerza.','Its tail flame reflects its life force. It burns brightly when Charmander has lots of energy.')],
+ [7,/caparazon|shell|protege|defend/,t('¿Por qué Squirtle se esconde en su caparazón?','Why does Squirtle hide in its shell?'),t('Su caparazón se endurece poco después de nacer. Squirtle se mete en él para protegerse.','Its shell hardens soon after it hatches. Squirtle can tuck itself inside for protection.')],
+ [132,/cambi|transform|copi|change|copy/,t('¿Cómo se transforma Ditto?','How does Ditto transform?'),t('Reorganiza las células de su cuerpo para copiar la forma de lo que ve.','It rearranges the cells in its body to copy the shape it sees.')],
+ [54,/cabeza|dolor|head|power|poder/,t('¿Qué pasa si a Psyduck le duele la cabeza?','What happens when Psyduck gets a headache?'),t('Un dolor de cabeza intenso puede despertar sus poderes psíquicos. Después, a veces ni recuerda haberlos usado.','A strong headache can awaken its psychic powers. Afterward it may not remember using them.')],
+ [778,/disfraz|pikachu|parece|costume|look/,t('¿Por qué Mimikyu se parece a Pikachu?','Why does Mimikyu look like Pikachu?'),t('Mimikyu lleva un disfraz inspirado en Pikachu. Quiere acercarse a los demás y hacer amigos.','Mimikyu wears a Pikachu disguise hoping to make friends.')],
+ [150,/crea|orig|genet|naci|born|made/,t('¿Cómo crearon a Mewtwo?','How was Mewtwo created?'),t('En el mundo Pokémon, los científicos crearon a Mewtwo modificando material genético de Mew.','In the Pokémon world, scientists created Mewtwo by modifying genetic material from Mew.')]]
+}
+function qIdeas(m){
+ const n=m[1],t=T4,id=baseId(m)
+ const core=t([`¿Qué tipo es ${n}?`,`¿Cuánto pesa ${n}?`,`¿Cuánto mide ${n}?`,`¿Qué poderes tiene ${n}?`,`¿Cuáles son las debilidades de ${n}?`,`¿De qué región es ${n}?`,`¿Cómo evoluciona ${n}?`,`¿Quién es más rápido que ${n}?`],[`What type is ${n}?`,`How much does ${n} weigh?`,`How tall is ${n}?`,`What powers does ${n} have?`,`What is ${n} weak against?`,`Which region is ${n} from?`,`How does ${n} evolve?`,`Who is faster than ${n}?`])
+ const extra=t(['¿Qué come','¿Cómo duerme','¿Dónde vive','¿Cómo se defiende','¿Cómo es el cuerpo de','¿Cómo se comporta'],['What does','How does','Where does','How does','What is the anatomy of','How does'])
+ const end=[' eat',' sleep',' live',' defend itself','',' behave']
+ return [...qWhy().filter(x=>x[0]===id&&!m[10]).map(x=>x[2]),...core,...field4[id].filter(x=>x[0]<6&&!m[10]).map(([i])=>extra[i]+' '+n+(en4?end[i]:'')+'?')]
+}
+function qAnswer(raw,focus){
+ const q=qClean(raw),[matches,rest,cor]=qEntities(q),t=T4
+ const words=rest.split(/ +/),has=re=>re.test(rest.replace(/ +/g,' '))
+ const metric=has(/rapi|veloc|veloz|lento|fast|speed|slow/)?5:has(/pesa|peso|liger|livian|weigh|heav|lightest|lighter|kilo/)?8:has(/alt[oua]|grand|pequen|bajo|mide|estatura|tamano|tall|height|short|biggest|small|larger|large|size/)?7:has(/ataque especial|special attack/)?3:has(/defensa especial|special defen/)?4:has(/ataque\b|attack\b|fuerte|strong/)?1:has(/defensa|defen[cs]e/)?2:has(/puntos de salud|\bhp\b|\bps\b/)?0:null
+ const person=metric===7&&has(/\b(yo|me|my height|mi estatura)\b/)
+ const alias={electrica:13,electrico:13,electric:13,acuatico:11,volar:3,vuela:3,dragones:16,dragons:16,voladores:3}
+ const ts=indices.filter(i=>words.some(w=>w===norm(types[i])||alias[w]===i))
+ const color=colorsES.findIndex((c,i)=>i&&words.some(w=>norm(c)===w||norm(c)===w.replace(/a$/,'o')))
+ const zone=zones.findIndex((z,i)=>i&&words.includes(norm(z)))
+ const pool=mons.filter(x=>ts.every(i=>x[4].includes(i))&&(color<1||bioInfo(x)[0]===color)&&(zone<1||x[2]===zone)&&(!has(/legendar/)||bioInfo(x)[2]===1))
+ const filter=ts.length||color>0||zone>0||has(/legendar/)
+ const m=matches[0]||(!person&&!filter&&focus&&!has(/cual es el mas|which is the|el mas pesado|the heaviest|el mas rapido|the fastest/)?formBy(focus):null),id=m&&baseId(m),n=m?.[1]
+ const out=(msg,rows=m?[m]:[],caption=typeText,subject=m)=>({msg,rows,caption,subject,cor})
+ const why=qWhy().find(([k,re,s])=>(matches.some(x=>x[0]===k)||m?.[0]===k)&&re.test(q)&&(q===qClean(s)||has(/por que|porque|why|para que|como se transform|disfraz|mejilla|cheek|crearon|created|llama|flame|semilla|seed|headache|dolor|no evol|doesn/)))
+ if(why)return out(why[3],why[0]===6?optionsFor(6):why[0]===133?kids(133):[byId(why[0])],why[0]===133?x=>x[9]:typeText,byId(why[0]))
+ const unavailable=()=>out(t('Todavía no tengo ese dato. Prueba una de estas preguntas.','I don’t have that detail yet. Try one of these questions.'))
+ if(matches.length>1&&has(/gana|ganar|pelea|batalla|fight|wins|win |battle/))return out(t('No hay un ganador seguro. Depende del nivel, los movimientos y la estrategia. Puedes comparar su velocidad o sus tipos.','There’s no sure winner. It depends on levels, moves and strategy. Try comparing speed or types.'),matches)
+ if(m&&has(/debil|vulnerab|weak|resist|inmun|immune/)){
+ const immune=has(/inmun|immune/),resist=has(/resist/)
+ const result=indices.filter(i=>immune?efficacy(m,i)===0:resist?efficacy(m,i)<1:efficacy(m,i)>1).map(i=>types[i]+' ×'+efficacy(m,i))
+ return out(n+' · '+(immune?t('Inmunidad','Immunity'):resist?t('Resistencias','Resistances'):t('Debilidades','Weaknesses'))+' · '+(result.join(', ')||t('Ninguna','None'))+'. '+t('Solo se consideran los tipos.','Based on types alone.'))
+ }
+ if(m&&has(/evol|predeces|transforma en/)){
+ if(m[10])return out(t('Abre Evoluciones en su ficha para ver la ruta de esta forma.','Open Evolutions in its profile to see the path for this form.'))
+ const base=byId(id),all=branch(rootOf(base)),next=kids(id),before=base[6]&&byId(base[6])
+ const prev=has(/evoluciona de|viene de|antes de|evolve from|evolves from|preevol/)
+ const dest=matches[1]
+ if(dest&&dest[6]===id)return out(n+' → '+dest[1]+' · '+(dest[9]||t('Método especial','Special method')),[base,dest])
+ if(prev&&before)return out(n+' ← '+before[1]+' · '+base[9],[before,base])
+ const txt=next.length?n+t(' puede evolucionar a ',' can evolve into ')+next.map(x=>x[1]).join(', ')+'.':n+t(' no tiene otra evolución registrada.',' has no further evolution on record.')
+ return out(txt+(before?' '+before[1]+' → '+base[1]+' · '+base[9]:'')+' '+t('Las condiciones varían por juego.','Requirements vary by game.'),all,x=>x[9]||t('Etapa inicial','First stage'))
+ }
+ if(m&&has(/puede hacer|sabe hacer|can it do|special skills|poder|habilidad|movimiento|ataques|moves|abilities|ability|powers|attacks/)){
+ const [a,b]=m[10]?[m[13],m[14]]:powersData[id],moves=has(/movimiento|ataques|moves|attacks/)
+ const values=(moves?b:a).slice(0,3).map(k=>(moves?moveInfo:abilityInfo)[Math.abs(k)]).filter(Boolean)
+ return values.length?out(values.map(v=>v[0]+' · '+v[1]).join('\n\n')):unavailable()
+ }
+ if(m&&has(/^como es$|^what is like$/))return out(n+' · '+typeText(m)+'\n'+facts[id])
+ if(metric!==null){
+ if(!m&&!person&&!filter&&!has(/mas |menos |est\b|record|top |mayor|menor/))return out(t('¿De qué Pokémon? Escribe su nombre, por ejemplo «¿Cuánto pesa Pikachu?»','Which Pokémon? Include its name, for example “How much does Pikachu weigh?”'))
+ const value=x=>metric===8&&x[11]==='gmax'?null:metric>6?x[metric]:x[5][metric]
+ const unit=metric===8?' kg':metric===7?' m':t(' puntos',' points')
+ const label=metric===8?t('Peso','Weight'):metric===7?t('Altura','Height'):statTitles[metric]
+ const cap=x=>label+' · '+shortNum(value(x))+unit
+ const dir=has(/menor|lento|liger|livian|pequen|bajo|menos|slow|light|small|short|less/)?-1:1
+ const sort=(a,b)=>dir*(value(b)-value(a))
+ if(matches.some(x=>value(x)===null))return unavailable()
+ if(matches.length>=2){const sorted=matches.slice().sort(sort);return out((value(sorted[0])===value(sorted[1])?t('Empate','Tie'):sorted[0][1])+' · '+cap(sorted[0]),sorted,cap)}
+ if(person&&!notebook().height)return out(t('Guarda tu estatura en Tamaño dentro de una ficha.','Save your height under Size in a profile.'),[byId(25)])
+ if(m&&!person&&!has(/mas .* que\b|er than\b|less than\b|more than\b/))return out(n+' · '+cap(m),[m],cap)
+ const base=person?notebook().height/100:m?value(m):null
+ const rows=pool.filter(x=>base===null||dir*(value(x)-base)>0).sort(sort)
+ return out(base===null?(rows.length?rows[0][1]+' · '+cap(rows[0]):t('Sin resultados','No matches')):rows.length+t(' especies cumplen la comparación con ',' species match the comparison with ')+(person?shortNum(base)+unit:n+' ('+cap(m)+')')+'.',rows,cap)
+ }
+ if(m){
+ const tag=[/come\b|comen|alimenta|comida|dieta|eat\b|diet|food|feeds/,/duerme|dormir|descans|sleep|resting/,/vive|habita|live\b|home\b|found/,/defiende|protege|defend|protect/,/cuerpo|anatom|body/,/comporta|behav/].findIndex(r=>has(r))
+ if(tag>=0){
+ if(tag===0&&id===25)return out(t('Pikachu come bayas y puede tostarlas con pequeñas descargas eléctricas.','Pikachu eats berries and can roast them with small electric shocks.'))
+ const note=field4[id].find(x=>x[0]===tag)
+ if(note)return out(note[en4?2:1])
+ if(tag===2&&habitats[bioInfo(m)[1]])return out(n+' · '+habitats[bioInfo(m)[1]])
+ return unavailable()
+ }
+ if(matches.length>1)return out(matches.map(x=>x[1]+' · '+typeText(x)).join('\n'),matches)
+ if(has(/region|generaci|generation|from\b|origen|donde es/) && !has(/nombre|name/))return out(n+' · '+district(m)+' · '+t('Generación ','Generation ')+m[2])
+ if(has(/nombre|name|significa/))return roots20[id]?out(n+' · '+roots20[id]):unavailable()
+ if(has(/color|colour/))return out(n+' · '+colorsES[bioInfo(m)[0]])
+ if(has(/serie|anime|ash|episode/)&&cast3[id])return out(cast3[id])
+ if(has(/tipo|type|dragon|elemento/)||ts.length)return out(n+' · '+typeText(m))
+ if(has(/numero|number/))return out(n+' · '+codeOf(m))
+ if(has(/anos|edad|old\b|age\b|cumple|birthday|por que|why\b|quien gana|who wins/))return unavailable()
+ if(has(/\b(cuando|cuantos|cuantas|cuanto|como|donde|cuando|quien es su|puede|what does|can |when|why|where|how|who is its)\b/))return unavailable()
+ return out(n+' · '+typeText(m)+'\n'+facts[id])
+ }
+ if(filter)return out(pool.length+t(' especies',' species')+' · '+[...ts.map(i=>types[i]),colorsES[color],zones[zone],has(/legendar/)?t('Legendarios','Legendary'):null].filter(Boolean).join(' + '),pool)
+ const rows=q?mons.filter(x=>traitSearch(x,q)):[]
+ return rows.length?out(rows.length+t(' coincidencias',' matches'),rows):unavailable()
+}
+function ask3(start=0){
+ const t=T4,from=typeof start==='object'?start:{focus:start},seed=from.focus||0
+ let focus=seed
+ const why=qWhy().map(x=>x[2])
+ const explore=t(['¿Quién es más rápido que Pikachu?','¿Cuántos son de agua y hielo?','¿Cuál es el más pesado?','¿Quién es más alto que yo?','¿Quién pesa más, Charizard o Pikachu?','¿Qué poderes tiene Mewtwo?'],['Who is faster than Pikachu?','How many are Water and Ice types?','Which is the heaviest?','Who is taller than me?','Who weighs more, Charizard or Pikachu?','What powers does Mewtwo have?'])
+ put3(t('Pregúntale a la Pokédex','Ask the Pokédex'),t('Escribe, dicta con el teclado o toca una pregunta.','Type, dictate with your keyboard or tap a question.'),`<form id="askForm3"><input type="search" id="askInput3" maxlength="120" aria-label="${t('Pregunta','Question')}" placeholder="${t('¿Qué quieres saber?','What would you like to know?')}" enterkeyhint="search" required><button class="primary">${t('Buscar','Search')}</button></form><div id="answer3" aria-live="polite"></div><div id="related42"></div><div id="ideas42"></div><small>${t('Respuestas de esta Pokédex · 1,025 especies','Answers from this Pokédex · 1,025 species')}</small>`)
+ const input=$('#askInput3'),out=$('#answer3'),related=$('#related42')
+ function buttons(list){return '<div class="questions3">'+list.map(s=>'<button type="button" data-idea>'+safe(s)+'</button>').join('')+'</div>'}
+ function ideas(){
+ if(!focus){related.innerHTML='';return}
+ const m=formBy(focus)
+ const list=qIdeas(m).filter(x=>qClean(x)!==qClean(input.value))
+ related.innerHTML=`<h3>${t('Sobre ','About ')}${safe(m[1])}</h3>${buttons(list.slice(0,4))}<details><summary>${t('Más preguntas','More questions')}</summary>${buttons(list.slice(4))}</details>`
+ }
+ function sections(hide){
+ $('#ideas42').innerHTML=`<details ${hide?'':'open'}><summary>${t('¿Por qué…?','Why…?')}</summary>${buttons(why.slice(0,4))}<details><summary>${t('Más curiosidades','More fun facts')}</summary>${buttons(why.slice(4))}</details></details><details ${hide?'':'open'}><summary>${t('Comparaciones y récords','Comparisons and records')}</summary>${buttons(explore)}</details>`
+ }
+ function submit(question,context=focus){
+ if(!question.trim())return
+ input.value=question;input.blur()
+ current3=['ask',{focus:context,question}]
+ const {msg,rows,caption,cor,subject}=qAnswer(question,context)
+ focus=subject?.[0]||0
+ out.innerHTML=`${cor.length?'<small>'+t('Busqué ','Showing results for ')+safe(cor.join(', '))+'</small>':''}<div class="note3">${safe(msg)}</div>${rows.length?list3(rows.slice(0,focus?4:6),'open3',caption):''}${rows.length>(focus?4:6)?'<button id="all3">'+t('Ver resultados','Show results')+' · '+rows.length+' →</button>':''}`
+ if($('#all3'))$('#all3').onclick=()=>rowsFor3(t('Resultados','Results'),rows)
+ ideas();sections(!!focus);book3.scrollTop=0
+ }
+ $('#askForm3').onsubmit=e=>{e.preventDefault();submit(input.value)}
+ $('#inside3').onclick=e=>{const b=e.target.closest('button[data-idea]');if(b)submit(b.textContent,0)}
+ if(from.question)submit(from.question,seed)
+ else{ideas();sections(!!focus)}
+}
+
 function lens3(){
  put3('Escáner del investigador','Elige una imagen con un solo Pokémon, centrado y sobre fondo blanco o transparente. La foto se procesa en este dispositivo.',`<div class="actions"><label class="btn primary">Cámara<input hidden type="file" capture="environment" accept="image/*" onchange="identify3(this.files[0])"></label><label class="btn">Elegir imagen<input hidden type="file" accept="image/*" onchange="identify3(this.files[0])"></label></div><p><small>Busca dibujos similares por forma y color. Una pose diferente, un peluche o un fondo con detalles pueden confundirlo.</small></p><div id="matches3" aria-live="polite"></div><button onclick="book3.close();go(2)">Escanear número de carta →</button>`)
 }
