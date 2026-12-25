@@ -1,5 +1,11 @@
 # PokéAtlas · AL
 
+## PokéAtlas 4.1
+
+Inicio → Pregúntale a la Pokédex ofrece preguntas sobre curiosidades, tipos, estadísticas y récords. En cada ficha, el botón de preguntas abre sugerencias sobre esa especie. Prueba «¿Cuánto pesa Pikachu?» y después «¿Y cuánto mide?».
+
+Las respuestas se calculan con reglas y datos incluidos en la app. El buscador admite algunos errores ortográficos y funciona en el idioma de la interfaz. El dictado depende del teclado del dispositivo. No requiere clave de IA ni facturación por consulta.
+
 ## PokéAtlas 4.0.1
 
 Inicio y Explorar → Anatomía abre las 25 especies con puntos interactivos. Busca por nombre o número, elige una ilustración y usa las flechas para cambiar de especie. El botón Anatomía de una ficha abre directamente esa especie. En las fichas y en Anatomía, la imagen principal se carga de inmediato y sin filtros de sombra.
