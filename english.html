@@ -223,6 +223,21 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
 #inside3 .answers4 button.primary{opacity:1}
 #inside3 .sea4 button{min-height:30px}
 #inside3 .sea4 button[aria-pressed=true]{outline-offset:1px}
+
+/* Keep portraits in the normal paint layer when the sheet scrolls. */
+.bio .expandMon img,.photo4 img,.galleryMon img,.artbox img,.starArt img,#frame3 img,.intro3 img,.rooms3 img{filter:none}
+.bio .portraitCard .expandMon{flex:none;position:relative;z-index:1}
+.bio .expandMon:before{content:'';position:absolute;bottom:0;left:12%;width:76%;height:10%;background:radial-gradient(ellipse,#05233155,transparent 70%);z-index:-1}
+.anatNav{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:7px;margin-bottom:12px}
+.anatNav button{height:46px;padding:0;font-size:24px}
+.anatNav button:nth-child(2){font-size:14px;background:var(--accent);color:#092b31}
+.anatGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:14px}
+.anatGrid button{background:linear-gradient(165deg,color-mix(in srgb,hsl(var(--tone) 85% 55%) 22%,var(--panel)),var(--panel));padding:10px 2px;display:grid;gap:5px;justify-items:center;align-items:start;grid-template-rows:auto 1fr auto;font-size:clamp(11px,3vw,15px);overflow-wrap:anywhere}
+.anatGrid small{font-size:11px;font-variant-numeric:tabular-nums}
+.anatGrid img{width:100%;height:clamp(64px,21vw,126px);object-fit:contain}
+#inside3 #anatFind{border-radius:16px;min-height:46px}
+@media(max-width:370px){.anatGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:620px){.anatGrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 <header><div class="row"><img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIj48cmVjdCB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgcng9IjQyIiBmaWxsPSIjMDkyYjMxIi8+PGcgdHJhbnNmb3JtPSJyb3RhdGUoLTEzIDkwIDkwKSI+PHJlY3QgeD0iNDEiIHk9IjI4IiB3aWR0aD0iOTgiIGhlaWdodD0iMTI0IiByeD0iMTciIGZpbGw9IiNiY2ZmNjkiLz48Y2lyY2xlIGN4PSI5MCIgY3k9IjkwIiByPSIzNCIgZmlsbD0iIzA5MmIzMSIvPjxwYXRoIGQ9Ik05MCA1OVE5NCA4NSAxMTkgOTBROTQgOTUgOTAgMTIxUTg2IDk1IDYxIDkwUTg2IDg1IDkwIDU5IiBmaWxsPSIjYmNmZjY5Ii8+PC9nPjwvc3ZnPgo=" alt=""><strong>PokéAtlas</strong></div><div class="row"><select id="who" aria-label="Profile"><option>Profile 1</option><option>Profile 2</option></select><button id="theme" aria-label="Theme">◐</button><button onclick="settings()" aria-label="Settings">⚙</button></div></header><main></main><footer>Design by AL · <a href="https://tcgdex.dev">TCGdex</a> · <a href="https://pokeapi.co">PokéAPI</a> · <a href="https://pokemontcg.io">Pokémon TCG API</a> · <a href="https://www.tcgplayer.com/product/108589">Ancient Mew</a> · <a href="https://tcgplayer.com">TCGplayer</a> · <a href="https://limitlesstcg.com/cards/MEP/120">Limitless</a> · <a href="https://pkmnlist.com">PkmnList</a> · Unofficial family project<div id="status"></div></footer><nav></nav><dialog id="modal"><button style="float:right" onclick="modal.close()" aria-label="Close">✕</button><section></section></dialog><div id="notice" hidden></div>
 <script>
@@ -377,7 +392,7 @@ let kindFilter='',sparkle=false
 const typeOptions=()=>Object.entries(types).slice(1).sort((a,b)=>a[1].localeCompare(b[1],'en')).map(([i,t])=>'<option value="'+i+'">'+t+'</option>').join('')
 const formOptions=()=>Object.entries(formNames).map(([k,v])=>'<option value="'+k+'" '+(kindFilter===k?'selected':'')+'>'+v+'</option>').join('')
 const variantPic=(m,glow,home=false)=>'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/'+(home||glow&&m[15]?'home/':'official-artwork/')+(glow?'shiny/':'')+m[0]+'.png'
-function monImage(m,glow=page===4&&sparkle){return `<img loading="lazy" src="${variantPic(m,glow)}" alt="${m[1]}${glow?' shiny':''}" onerror="fallbackForm(this,${m[0]},${!!glow})">`}
+function monImage(m,glow=page===4&&sparkle,hero=false){return `<img ${hero?'loading="eager" fetchpriority="high" decoding="sync"':'loading="lazy"'} src="${variantPic(m,glow)}" alt="${m[1]}${glow?' shiny':''}" onerror="fallbackForm(this,${m[0]},${!!glow})">`}
 function fallbackForm(el,id,glow){
  let url=variantPic(formBy(id),glow,true)
  if(el.src===url){el.onerror=null;el.alt='Image unavailable';return}
@@ -434,7 +449,7 @@ function myCards(id){go(1);species=id;$('#search').value=byId(id)[1];renderResul
 function dex(key,glow=page===4&&sparkle){
  let m=formBy(key),id=baseId(m),family=branch(rootOf(byId(id))),color=tones[m[4][0]],best=m[5].indexOf(Math.max(...m[5]))
  discover(id)
- show(`<div class="bio" data-mon="${id}" style="--tone:${color}"><div class="portraitCard">${landscape4(m)}<div><small>No. ${String(id).padStart(4,'0')} · GEN. ${m[2]}</small><h2>${m[1]}</h2>${m[4].map(t=>'<b>'+types[t]+'</b>').join(' ')}<p>${m[7]} m${m[11]==='gmax'?' or more':' · '+m[8]+' kg'}</p></div><button class="expandMon" aria-label="Enlarge image of ${m[1]}" onclick="enlargeMon(${key},${!!glow})">${monImage(m,glow)}<span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15"/></svg></span></button></div>${formSwitch(m,glow)}
+ show(`<div class="bio" data-mon="${id}" style="--tone:${color}"><div class="portraitCard">${landscape4(m)}<div><small>No. ${String(id).padStart(4,'0')} · GEN. ${m[2]}</small><h2>${m[1]}</h2>${m[4].map(t=>'<b>'+types[t]+'</b>').join(' ')}<p>${m[7]} m${m[11]==='gmax'?' or more':' · '+m[8]+' kg'}</p></div><button class="expandMon" aria-label="Enlarge image of ${m[1]}" onclick="enlargeMon(${key},${!!glow})">${monImage(m,glow,true)}<span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15"/></svg></span></button></div>${formSwitch(m,glow)}
  <div class="quick tools31"><button class="primary" onclick="listen(${id})">♫ Cry</button><button onclick="myCards(${id})">Cards</button><button onclick="compare(${key},${key===id?(id===6?25:6):id})">Compare</button></div>${nameButtons(id)}<small class="speechStatus" role="status"></small>
  <div class="seg"><button class="active" onclick="switchTab(false)">Profile</button><button onclick="switchTab(2)">Powers</button><button onclick="switchTab(true)">Evolutions</button></div>
  <div id="overview"><div id="extra20">${trainerTools(m)}</div>${actions4(m)}<p>${variantFact(m,glow)}</p>${factsButtons3(id)}<div class="row" style="justify-content:space-between"><h3>Base stats</h3><b class="total">Total ${m[5].reduce((a,b)=>a+b)}</b></div>${stats(m)}<small>Strongest in ${['HP','attack','defense','special attack','special defense','speed'][best]}. Scale from 0 to 255.</small>${affinity(m)}</div>
@@ -878,7 +893,7 @@ function enlargeMon(key,glow){
  const m=formBy(key),id=baseId(m)
  discover(id);hush();cry?.pause()
  v.setAttribute('aria-label','Museum · '+m[1]);v.style.setProperty('--h',tones[m[4][0]])
- v.innerHTML=`<div class="orbit"></div>${monImage(m,glow)}<button aria-label="Close image" onclick="this.closest('dialog').close()">×</button><div class="museumTop"><small>${codeOf(m)}　/　${typeText(m)}</small><h2>${m[1]}</h2></div><div class="museumTools"><button aria-label="Previous">‹</button><button>♫ Cry</button><button aria-pressed="${glow}">✦ Shiny</button><button aria-label="Next">›</button></div>`
+ v.innerHTML=`<div class="orbit"></div>${monImage(m,glow,true)}<button aria-label="Close image" onclick="this.closest('dialog').close()">×</button><div class="museumTop"><small>${codeOf(m)}　/　${typeText(m)}</small><h2>${m[1]}</h2></div><div class="museumTools"><button aria-label="Previous">‹</button><button>♫ Cry</button><button aria-pressed="${glow}">✦ Shiny</button><button aria-label="Next">›</button></div>`
  const img=v.querySelector('img');img.loading='eager';img.onclick=()=>v.classList.toggle('bare')
  v.querySelectorAll('.museumTools button').forEach((b,i)=>b.onclick=[()=>jump(-1),()=>listen(id),()=>{glow=!glow;paint()},()=>jump(1)][i])
  }
@@ -993,9 +1008,9 @@ const book3=document.createElement('dialog');book3.className='guide3';document.b
 let history3=[],current3=null
 function room3(k,id=0,remember=true){
  if(book3.open&&remember)history3.push([current3,book3.scrollTop])
- if(!book3.open)history3=[]
+ if(!book3.open){history3=[];book3.dataset.anatQuery=''}
  current3=[k,id];hush()
- const pages={quiz:quiz4,field:fieldView4,split:split4,world:world4,passport:passport4,ask:ask3,types:types3,chart:charts3,animal:animals3,legend:legends3,fossil:fossilsView,bond:links3,tv:screen3,gallery:gallery3,lens:lens3,notes:notes3}
+ const pages={anatomy:anatomyIndex,quiz:quiz4,field:fieldView4,split:split4,world:world4,passport:passport4,ask:ask3,types:types3,chart:charts3,animal:animals3,legend:legends3,fossil:fossilsView,bond:links3,tv:screen3,gallery:gallery3,lens:lens3,notes:notes3}
  book3.innerHTML=`<div class="bar3"><button onclick="back3()">← ${history3.length?'Back':modal.open?'Profile':'Close'}</button><small>POKÉATLAS　04</small><button aria-label="Close window" onclick="book3.close()">×</button></div><div id="inside3"></div>`
  if(!book3.open)book3.showModal()
  book3.scrollTop=0;pages[k](id)
@@ -1273,7 +1288,7 @@ const glyph4=i=>'<svg aria-hidden="true" viewBox="0 0 24 24" width="23" height="
 'M12 2a10 10 0 1 0 .01 20A10 10 0 0 0 12 2M12 2v20M6 8h1m-1 4h1m-1 4h1',
 'M3 4q5-1 9 2 4-3 9-2v15q-5-1-9 2-4-3-9-2zM12 6v15'][i]+'"/></svg>'
 function launch4(){
- return `<div class="launch4">${[[0,T4('Mapa regional','Region map'),"room3('world',1)"],[1,T4('Anatomía','Anatomy'),"room3('field',25)"],[2,T4('Insignias','Badges'),"room3('passport')"]].map(([i,n,fn])=>`<button onclick="${fn}">${glyph4(i)}${n}</button>`).join('')}</div>`
+ return `<div class="launch4">${[[0,T4('Mapa regional','Region map'),"room3('world',1)"],[1,T4('Anatomía','Anatomy'),"room3('anatomy')"],[2,T4('Insignias','Badges'),"room3('passport')"]].map(([i,n,fn])=>`<button onclick="${fn}">${glyph4(i)}${n}</button>`).join('')}</div>`
 }
 function world4(i=1){
  const r=zones4[i-1],list=mons.filter(x=>x[2]===i),p=notebook(),seen=list.filter(x=>p.seen.includes(x[0])).length
@@ -1284,7 +1299,7 @@ function world4(i=1){
  ${[[T4('Iniciales','First partners'),[r[4],r[4]+3,r[4]+6]],[T4('Legendarios','Legendary Pokémon'),r.slice(5)]].map(([h,ids])=>'<h3>'+h+'</h3>'+mini4(ids)).join('')}`)
  current3=['world',i]
 }
-function mini4(ids){return '<div class="mini4">'+ids.map(k=>`<button onclick="open3(${k})">${monImage(formBy(k),false)}${formBy(k)[1]}</button>`).join('')+'</div>'}
+function mini4(ids,target='profile'){return '<div class="mini4">'+ids.map(k=>`<button onclick="${target==='field'?"room3('field',"+k+",false)":"open3("+k+")"}">${monImage(formBy(k),false)}${formBy(k)[1]}</button>`).join('')+'</div>'}
 function toggle4(){ls.study4=ls.study4==='yes'?'no':'yes';document.querySelectorAll('.study4').forEach(x=>x.checked=ls.study4==='yes');document.querySelectorAll('.words4').forEach(x=>x.hidden=ls.study4!=='yes')}
 function study4(){return `<label class="dual4">${glyph4(5)}${T4('Aprender en dos idiomas','Bilingual learning')}<input class="study4" type="checkbox" ${ls.study4==='yes'?'checked':''} onchange="toggle4()"></label>`}
 function vocab4(m){
@@ -1299,11 +1314,36 @@ function actions4(m){
  const id=baseId(m)
  return `<div class="duo4"><button onclick="room3('field',${id})">${glyph4(3)}${parts4[id]?T4('Anatomía','Anatomy'):T4('Curiosidades','Field notes')}</button><button onclick="room3('split',${m[0]})">${glyph4(4)}Normal / Shiny</button></div>${vocab4(m)}`
 }
+
+const anatIds=Object.keys(parts4).map(Number)
+function anatomyIndex(){
+ const title=T4('Anatomía','Anatomy'),label=T4('Buscar por nombre o número','Search by name or number')
+ put3(title,anatIds.length+T4(' Pokémon · Elige uno para explorar sus partes.',' Pokémon · Choose one to explore its features.'),`<input type="search" id="anatFind" aria-label="${label}" placeholder="${label}" autocomplete="off"><div id="anatList"></div>`)
+ const input=$('#anatFind')
+ input.value=book3.dataset.anatQuery||''
+ input.oninput=()=>{
+  book3.dataset.anatQuery=input.value
+  const q=norm(input.value.trim()).replace(/^#/,'')
+  const ids=anatIds.filter(id=>norm(byId(id)[1]).includes(q)||id===Number(q))
+  $('#anatList').innerHTML=ids.length?`<div class="anatGrid">${ids.map(id=>{const m=byId(id);return `<button style="--tone:${tones[m[4][0]]}" onclick="room3('field',${id})"><small>${codeOf(m)}</small>${monImage(m,false)}<b>${m[1]}</b></button>`}).join('')}</div>`:`<p>${T4('Sin resultados. Hay puntos interactivos para ','No matches. Interactive points are available for ')}${anatIds.length} Pokémon.</p><button onclick="document.getElementById('anatFind').value='';document.getElementById('anatFind').oninput()">${T4('Ver todos','Show all')}</button>`
+ }
+ input.oninput()
+}
+function anatControls(id){
+ const i=anatIds.indexOf(id),n=anatIds.length
+ if(i<0)return ''
+ return `<div class="anatNav"><button aria-label="${T4('Anterior','Previous')}" onclick="room3('field',${anatIds[(i+n-1)%n]},false)">‹</button><button onclick="anatAll()">${T4('Ver todos','View all')} · ${i+1}/${n}</button><button aria-label="${T4('Siguiente','Next')}" onclick="room3('field',${anatIds[(i+1)%n]},false)">›</button></div>`
+}
+function anatAll(){
+ book3.dataset.anatQuery=''
+ if(history3.at(-1)?.[0]?.[0]==='anatomy')history3.pop()
+ room3('anatomy',0,false)
+}
 function fieldView4(id){
  const m=byId(id),a=pins4(id),tags=T4(['Alimentación','Descanso','Hogar','Defensa','Anatomía','Comportamiento','Observación'],['Diet','Sleep','Home','Defense','Anatomy','Behavior','Observation'])
  const facts4=field4[id]
- put3(m[1],a.length?T4('Toca un punto para aprender su nombre.','Tap a point to learn its name.'):T4('Cuaderno de campo','Field notes'),`<div class="photo4" style="--tone:${tones[m[4][0]]}"><div>${monImage(m,false)}${a.map(([x,y,s,e],j)=>`<button aria-label="${T4(s,e)}" style="left:${x}%;top:${y}%" onclick="pin4(${id},${j})">${j+1}</button>`).join('')}</div><b id="pinText4"></b></div>
- <p id="pinInfo4"></p><div class="facts4">${facts4.map(([t,s,e])=>`<details ${t===4||!facts4.some(x=>x[0]===4)&&t===facts4[0][0]?'open':''}><summary>${tags[t]}</summary><p>${safe(T4(s,e))}</p></details>`).join('')}</div><small>Pokédex · PokéAPI</small><h3>${T4('Más para investigar','More to explore')}</h3>${mini4(Object.keys(parts4).map(Number).filter(i=>i!==id))}`)
+ put3(m[1],a.length?T4('Toca un punto para aprender su nombre.','Tap a point to learn its name.'):T4('Cuaderno de campo','Field notes'),`${anatControls(id)}<div class="photo4" style="--tone:${tones[m[4][0]]}"><div>${monImage(m,false,true)}${a.map(([x,y,s,e],j)=>`<button aria-label="${T4(s,e)}" style="left:${x}%;top:${y}%" onclick="pin4(${id},${j})">${j+1}</button>`).join('')}</div><b id="pinText4"></b></div>
+ <p id="pinInfo4"></p><div class="facts4">${facts4.map(([t,s,e])=>`<details ${t===4||!facts4.some(x=>x[0]===4)&&t===facts4[0][0]?'open':''}><summary>${tags[t]}</summary><p>${safe(T4(s,e))}</p></details>`).join('')}</div><small>Pokédex · PokéAPI</small><h3>${T4('Más para investigar','More to explore')}</h3>${mini4(anatIds.filter(i=>i!==id),'field')}`)
  if(a.length)pin4(id,0)
 }
 function pin4(id,n){
