@@ -1,5 +1,9 @@
 # PokéAtlas · AL
 
+## PokéAtlas 4.0.1
+
+Inicio y Explorar → Anatomía abre las 25 especies con puntos interactivos. Busca por nombre o número, elige una ilustración y usa las flechas para cambiar de especie. El botón Anatomía de una ficha abre directamente esa especie. En las fichas y en Anatomía, la imagen principal se carga de inmediato y sin filtros de sombra.
+
 ## PokéAtlas 4.0
 
 - En Inicio y Explorar encontrarás el mapa ilustrativo, la anatomía interactiva y las insignias. Las posiciones de las regiones son esquemáticas. Los grupos se basan en la generación de introducción. [Referencia de localidades iniciales](https://bulbapedia.bulbagarden.net/wiki/Hometown).
