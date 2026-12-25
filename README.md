@@ -1,5 +1,11 @@
 # PokéAtlas · AL
 
+## PokéAtlas 4.1.2
+
+Mi álbum abre con En álbum seleccionado. Escanear acepta fotos de la carta completa o del número. Compara el nombre y el número con el catálogo, y pide confirmar la edición antes de guardar. Los números sin diagonal requieren coincidencia de nombre. Los reflejos, la tipografía y el encuadre pueden limitar la lectura.
+
+La foto se procesa en el dispositivo. La primera lectura requiere conexión para cargar los archivos de ocr/ desde este sitio (Tesseract.js y tesseract.js-core 5.1.1, @tesseract.js-data/eng 1.0.0, modelo 4.0.0_best_int). Consulta la licencia Apache 2.0 y los avisos de terceros en ocr/.
+
 ## PokéAtlas 4.1.1
 
 En pantallas de hasta 720 px, Explorar se divide en Descubrir, Investigación y Regiones. Investigación reúne ocho accesos, incluidos Descubiertos y Pendientes. Regiones muestra el avance por generación y un acceso al mapa. En pantallas más amplias las secciones siguen visibles en una sola página.
