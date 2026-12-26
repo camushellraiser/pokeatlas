@@ -1,5 +1,9 @@
 # PokéAtlas · AL
 
+## PokéAtlas 4.1.3
+
+El Pokémon del día utiliza una copia alojada en el sitio. Las fichas de las 1,025 especies tienen el mismo respaldo para su color normal. Las ilustraciones provienen de [PokéAPI/sprites](https://github.com/PokeAPI/sprites/tree/master/sprites/pokemon/other/official-artwork), en WebP de 475 × 475. Se descargan por grupos de 25 bajo demanda. Las formas especiales y Shiny conservan fuentes externas. Si fallan todas las fuentes se puede reintentar. La aplicación vuelve a intentar cargar las imágenes pendientes al recuperar la conexión.
+
 ## PokéAtlas 4.1.2
 
 Mi álbum abre con En álbum seleccionado. Escanear acepta fotos de la carta completa o del número. Compara el nombre y el número con el catálogo, y pide confirmar la edición antes de guardar. Los números sin diagonal requieren coincidencia de nombre. Los reflejos, la tipografía y el encuadre pueden limitar la lectura.
