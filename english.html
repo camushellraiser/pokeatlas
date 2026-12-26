@@ -470,12 +470,67 @@ let kindFilter='',sparkle=false
 const typeOptions=()=>Object.entries(types).slice(1).sort((a,b)=>a[1].localeCompare(b[1],'en')).map(([i,t])=>'<option value="'+i+'">'+t+'</option>').join('')
 const formOptions=()=>Object.entries(formNames).map(([k,v])=>'<option value="'+k+'" '+(kindFilter===k?'selected':'')+'>'+v+'</option>').join('')
 const variantPic=(m,glow,home=false)=>'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/'+(home||glow&&m[15]?'home/':'official-artwork/')+(glow?'shiny/':'')+m[0]+'.png'
-function monImage(m,glow=page===4&&sparkle,hero=false){return `<img ${hero?'loading="eager" fetchpriority="high" decoding="sync"':'loading="lazy"'} src="${variantPic(m,glow)}" alt="${m[1]}${glow?' shiny':''}" onerror="fallbackForm(this,${m[0]},${!!glow})">`}
-function fallbackForm(el,id,glow){
- let url=variantPic(formBy(id),glow,true)
- if(el.src===url){el.onerror=null;el.alt='Image unavailable';return}
- el.src=url
+function monImage(m,glow=page===4&&sparkle,hero=false){return `<img ${hero?'loading="eager" fetchpriority="high" decoding="sync"':'loading="lazy"'} ${!glow&&m[0]<=1025?'data-base413="'+m[0]+'"':''} src="${variantPic(m,glow)}" alt="${m[1]}${glow?' shiny':''}" onerror="fallbackForm(this,${m[0]},${!!glow})">`}
+const packCache413=new Map()
+async function localArt413(id){
+ const group=Math.floor((id-1)/25)
+ if(!packCache413.has(group)){
+  if(packCache413.size>=5)packCache413.delete(packCache413.keys().next().value)
+  const promise=fetch('art413/'+group+'.json').then(r=>{
+   if(!r.ok)throw Error('Image pack unavailable')
+   return r.json()
+  }).catch(e=>{if(packCache413.get(group)===promise)packCache413.delete(group);throw e})
+  packCache413.set(group,promise)
+ }
+ const data=(await packCache413.get(group))[id]
+ if(!data)throw Error('Missing artwork')
+ return 'data:image/webp;base64,'+data
 }
+async function fallbackForm(el,id,glow){
+ const m=formBy(id),original=variantPic(m,glow),home=variantPic(m,glow,true)
+ const cdn=original.replace('raw.githubusercontent.com/PokeAPI/sprites/master','cdn.jsdelivr.net/gh/PokeAPI/sprites@master')
+ const local=!glow&&id>=1&&id<=1025
+ const paths=el.dataset.daily?[null,original,cdn,home]:[...(local?[null]:[]),cdn,...(home===original?[]:[home])]
+ const step=Number(el.dataset.attempt||0)
+ el.dataset.attempt=step+1
+ if(step>=paths.length){
+  el.onerror=null
+  el.removeAttribute('src')
+  el.hidden=true
+  const retry=document.createElement('span')
+  retry.dataset.retry413='1';el.style.display='none'
+  retry.textContent=T4('↻ Reintentar imagen','↻ Retry image')
+  retry.style.cssText='position:relative;display:inline-block;padding:12px;border-radius:14px;background:#082533;color:white'
+  retry.onclick=e=>{e.stopPropagation();retry.remove();el.style.display='';el.hidden=false;el.dataset.attempt=0;el.onerror=()=>fallbackForm(el,id,glow);if(el.dataset.daily)fallbackForm(el,id,glow);else el.src=original}
+  el.after(retry)
+  return
+ }
+ try{
+  const src=paths[step]||await localArt413(id)
+  if(el.isConnected)el.src=src
+ }catch{if(el.isConnected)fallbackForm(el,id,glow)}
+}
+function checkVisible413(){
+ if(document.hidden)return
+ for(const el of document.querySelectorAll('img[data-base413]:not([data-attempt])')){
+  if(el.complete||el.dataset.wait413)continue
+  const rect=el.getBoundingClientRect()
+  if(!rect.width||!rect.height||rect.bottom<0||rect.top>innerHeight||rect.left>innerWidth||rect.right<0)continue
+  el.dataset.wait413='1'
+  setTimeout(()=>{
+   if(el.isConnected&&!el.complete&&!el.dataset.attempt)fallbackForm(el,+el.dataset.base413,false)
+  },2200)
+ }
+}
+let queued413=false
+function schedule413(){
+ if(queued413)return
+ queued413=true
+ setTimeout(()=>{queued413=false;checkVisible413()},250)
+}
+new MutationObserver(schedule413).observe(document.body,{childList:true,subtree:true})
+document.addEventListener('scroll',schedule413,true)
+window.addEventListener('online',()=>document.querySelectorAll('[data-retry413]').forEach(btn=>btn.click()))
 function familyGrid(q){
  const queryText=q.replace(/[- ]+/g,' ').trim()
  const match=m=>(!kindFilter||m[11]===kindFilter)&&(!typ||m[4].includes(typ))&&(!gen||m[2]===gen)&&traitSearch(m,queryText)
@@ -977,11 +1032,12 @@ function strip(list){return '<div class="rail">'+list.map(m=>`<button style="--t
 function bar(n,total){return `<progress value="${n}" max="${total}"></progress>`}
 function home20(){
  const day=displayedDay=dayIndex(),p=notebook(),m=mons[day%mons.length],id=m[0],pending=mons.filter(x=>!p.seen.includes(x[0]))
- main.innerHTML=`<div class="home20"><article class="star20" style="--tone:${tones[m[4][0]]}">${landscape4(m)}<div><small>POKÉMON OF THE DAY　/　${codeOf(m)}</small><h1>${m[1]}</h1><b>${typeText(m)}　·　${district(m)}</b><p>${safe(facts[id]||bioInfo(m)[3])}</p><div class="actions"><button class="primary" onclick="dex(${id})">View profile →</button><button onclick="listen(${id})">♫ Cry</button>${m[6]||kids(id).length?'<button onclick="evoToday('+id+')">Evolutions</button>':''}</div></div><button class="starArt" aria-label="View in museum" onclick="enlargeMon(${id},false)">${monImage(m,false)}</button></article>
+ main.innerHTML=`<div class="home20"><article class="star20" style="--tone:${tones[m[4][0]]}">${landscape4(m)}<div><small>POKÉMON OF THE DAY　/　${codeOf(m)}</small><h1>${m[1]}</h1><b>${typeText(m)}　·　${district(m)}</b><p>${safe(facts[id]||bioInfo(m)[3])}</p><div class="actions"><button class="primary" onclick="dex(${id})">View profile →</button><button onclick="listen(${id})">♫ Cry</button>${m[6]||kids(id).length?'<button onclick="evoToday('+id+')">Evolutions</button>':''}</div></div><button class="starArt" aria-label="View in museum" onclick="enlargeMon(${id},false)"><img data-daily="1" alt="${m[1]}" fetchpriority="high" decoding="sync" onerror="fallbackForm(this,${id},false)"></button></article>
  <aside class="panel20"><small>MY EXPEDITION</small><h2>Hello, ${safe(who.value)}</h2><strong>${p.seen.length} <small>/ 1,025 species</small></strong>${bar(p.seen.length,1025)}<button class="primary" onclick="go(4)">Open Pokédex →</button><button onclick="go(7)">My team · ${p.teams[p.slot].length} / 6</button></aside></div>
  ${launch4()}<button class="shortcut3" onclick="room3('ask')"><span>Ask the Pokédex</span><b>→</b></button><div class="doors">${[['Museum','Swipe to explore','enlargeMon('+id+',false)','◉'],['Lab','Compare up to four','compare()','⬡'],['Records','Top ten','records()','↗'],['Surprise','Discover with clues','surprise(1)','✦']].map(([a,b,c,d])=>`<button onclick="${c}"><strong>${d}</strong><b>${a}</b><small>${b}</small></button>`).join('')}</div>
  <h2>${p.recent.length?'Keep exploring':'First discoveries'}</h2>${strip(p.recent.length?p.recent.map(byId):[1,4,7,25,133,150,151,6].map(byId))}
  <h2>${pending.length?'Yet to discover':'Visit again'}</h2>${strip(shuffled(pending.length?pending:mons).slice(0,12))}`
+ fallbackForm(main.querySelector('.starArt img'),id,false)
 }
 function surprise(n){
  const m=mons[(dayIndex()*37+23)%mons.length]
